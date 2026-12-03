@@ -121,8 +121,8 @@ Platform-native content generator: X threads, LinkedIn posts, TikTok scripts, Yo
 - `CE_GOALS` — 5 goals: Authority, Awareness, Conversion, Engagement, Launch
 - `CE_PLATFORMS` — 5 platforms: X Thread, LinkedIn, TikTok Script, YouTube Outline, Newsletter
 - `CE_CONTENT` — 17 fully written variants, keyed as `"Topic|Platform|Goal"`
-- `personalizeCopy(content, vertical, persona, platform)` — keeps ONE hook; the persona opener is returned as `altHook` and shown under the hook card. The vertical proof line is only appended on LinkedIn and Newsletter.
-- Source-content auto-detect uses whole-word matching. A trailing `*` marks a stem (`"manufactur*"`); `["launch*",2]` sets a weight.
+- `getContentEngine` returns `writtenFor` (the goal a hand-written post was actually written for). `personalizeCopy(content, vertical, persona, platform, goal)` sets the CTA from `GOAL_CTA[platform][goal]` and adds a Format Notes line when the post was written for a different goal — never silently show another goal's post as if it matched.
+- `personalizeCopy` keeps ONE hook; the persona opener is returned as `altHook` and shown under the hook card. The vertical proof line is only appended on LinkedIn and Newsletter.
 - `PLATFORM_META` — per-platform color, icon, label, and format hint shown in the UI
 - `getContentEngine(topic, platform, goal)` — lookup with 2-level fallback (platform match → topic match → generic)
 
@@ -151,11 +151,19 @@ Newsletter     → one lens · skimmable headers · opening does real work
 - Right panel — Hook card / Full Content card / CTA card / Format Notes card
 - Bottom reminder — platform-specific rule for the active platform
 
+## Responsive Design Rules (Dec 2026 audit)
+- Desktop ≥1100px: `.studio-layout` and `.platform-strip` render as centered 1200px cards to match every other section.
+- ≤768px: SubTab rows and the platform strip WRAP (never horizontal-scroll), `.selector-list` becomes wrapping chips, `.ce-meta-grid` stacks, the identity bar is hidden (hero has the LinkedIn button), buttons get min-height 40px (`.copy-btn` 34px), and any inline 10px text is bumped to 11px via an attribute selector.
+- No font smaller than 10px anywhere. Results panel is always 3 cards in one row.
+- After layout changes, check 1440 / 1024 / 768 / 390 / 360 widths for horizontal overflow (`document.documentElement.scrollWidth` must equal viewport width).
+
 ## Known Constraints
 - Babel standalone transpiles JSX at runtime — ~300ms cold parse on first load (acceptable for portfolio use)
 - No hot reload — edit `index.html`, save, refresh browser to see changes
 - All data is dummy/simulated — no real API integrations
 - Nav has 5 items (Campaign Studio, GTM Strategy, Market Intel, Content Engine, How It's Built). The hamburger menu takes over below 1100px because 5 links + logo collide at ~1024px. Adding a 6th item may need a higher breakpoint.
-- Market Intel → Thought Leaders: 6 newsletter voices (Emily Kramer/MKT1, Kyle Poyar/Growth Unhinged, Jason Lemkin/SaaStr, Ethan Mollick/One Useful Thing, Kipp Bodnar/Marketing Against the Grain, Dave Gerhardt/Exit Five). Every leader MUST have a working public `rssUrl` — check it through `https://api.rss2json.com/v1/api.json?rss_url=<encoded>` before adding (beehiiv newsletters often have no public RSS; `www.growthunhinged.com/feed` returns 422 but `growthunhinged.com/feed` works). rss2json free tier: no `count` param, caches feeds ~1 hour. `fallbackPost.isoDate` = latest issue when added; newer feed items replace it. Follower counts were removed (can't be kept current). Titles cap at 110 chars.
-- Live Signals (Hacker News) and Thought Leaders fetch on load, then refresh silently every 15 min (`REFRESH_MS`) and when the tab becomes visible again. Fetch functions take `silent=true` for background refreshes — button onClicks must call `() => fetchX()` so the click event isn't passed as `silent`.
+- Market Intel → Thought Leaders: 6 newsletter voices (Emily Kramer/MKT1, Kyle Poyar/Growth Unhinged, Jason Lemkin/SaaStr, Ethan Mollick/One Useful Thing, Elena Verna/Elena's Growth Scoop, Dave Gerhardt/Exit Five). Cards only show feed items whose `author` contains the person's surname AND that have a link — guest posts and podcast episodes are skipped (that's why Kipp Bodnar's podcast feed, credited to "Hubspot Media" with no episode links, was dropped). Before adding someone, confirm their feed items carry their name in `author`. Every leader MUST have a working public `rssUrl` — check it through `https://api.rss2json.com/v1/api.json?rss_url=<encoded>` before adding (beehiiv newsletters often have no public RSS; `www.growthunhinged.com/feed` returns 422 but `growthunhinged.com/feed` works). rss2json free tier: no `count` param, caches feeds ~1 hour. `fallbackPost.isoDate` = latest issue when added; newer feed items replace it. Follower counts were removed (can't be kept current). Titles cap at 110 chars.
+- Content Engine has no Source Content box (removed Dec 2026 — it only flipped selectors and never used the pasted text). Real repurposing would need an LLM API call.
+- Live Signals merges 4 sources, newest first, max 4 per source, last 48h: TechCrunch AI, MarTech, The Verge AI (RSS via rss2json, `NEWS_FEEDS`) + Hacker News top 100 (real-time; titles must match a business/GTM term in `B2B_KW` — bare "AI" is not enough). Items not in the previous fetch get a NEW badge. VentureBeat's AI feed was stale and Google News RSS is blocked by rss2json — don't use them.
+- Live Signals and Thought Leaders fetch on load, then refresh silently every 15 min (`REFRESH_MS`). A 30s due-check (`nextRefreshAt` ref) drives it, not one long setInterval, so it survives background-tab throttling; returning to the tab refreshes if due. `<NextRefresh>` shows the countdown. Fetch functions take `silent=true` for background refreshes — button onClicks must call `() => fetchX()` so the click event isn't passed as `silent`.
 - Section 05 "How It's Built" describes the workflow honestly: the generators are template-driven (drafted with Claude, edited by hand), not live LLM calls. Update it if live generation is added.

@@ -74,11 +74,41 @@
   }
   .nav-links button { white-space: nowrap; }
 
+  /* ── Studio + Content Engine: centered card on wide screens, matching the 1200px column ── */
+  @media (min-width: 1100px) {
+    .studio-layout { max-width: 1200px; margin: 0 auto 72px; border: 1px solid #E5E7EB !important; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+    .platform-strip { max-width: 1200px; margin: 0 auto 16px; border: 1px solid #E5E7EB !important; border-radius: 12px; }
+  }
+
   /* ── Mobile responsive breakpoint ── */
   @media (max-width: 768px) {
     /* Nav */
     .nav-links { display: none !important; }
     .nav-hamburger { display: flex !important; }
+
+    /* Tabs and platform pills wrap instead of hiding off-screen */
+    .subtab-scroll-wrap { overflow-x: visible !important; }
+    .subtab-scroll-wrap > div { display: flex !important; flex-wrap: wrap !important; }
+    .subtab-scroll-wrap button { flex: 1 1 auto; padding: 10px 12px !important; }
+    .platform-strip { flex-wrap: wrap !important; overflow-x: visible !important; }
+
+    /* Selector lists become wrapping chips so the generate button isn't 14 rows down */
+    .selector-list { flex-direction: row !important; flex-wrap: wrap !important; gap: 6px !important; }
+    .selector-list button { flex: 0 1 auto; }
+
+    /* CTA + format notes stack */
+    .ce-meta-grid { grid-template-columns: 1fr !important; }
+
+    /* Small uppercase labels read better a size up on phones */
+    #app [style*="font-size: 10px"] { font-size: 11px !important; }
+
+    /* Touch targets */
+    #app button { min-height: 40px; }
+    #app .copy-btn { min-height: 34px; min-width: 64px; }
+    .footer-links a { display: inline-block; padding: 10px 0; }
+
+    /* Hero pill wraps cleanly */
+    .hero-pill-text { letter-spacing: 0.06em; }
 
     /* Studio panels stack vertically */
     .studio-layout { flex-direction: column !important; min-height: unset !important; }
@@ -112,9 +142,8 @@
     .cta-row a { text-align: center !important; justify-content: center !important; }
 
     /* Identity bar — center on wrap */
-    .identity-bar { justify-content: center !important; }
-    .identity-bar-text { display: none !important; }
-    .identity-bar-linkedin { width: 100% !important; justify-content: center !important; }
+    /* Hero already has a LinkedIn button — hide the duplicate identity bar on phones */
+    .identity-bar { display: none !important; }
   }
 
   @media (max-width: 480px) {
@@ -393,7 +422,7 @@ function SelectorGroup({ label, options, value, onChange }) {
   return (
     <div style={{marginBottom:20}}>
       <div style={{fontSize:10,fontWeight:700,letterSpacing:"0.12em",textTransform:"uppercase",color:S.cyan,marginBottom:8}}>{label}</div>
-      <div style={{display:"flex",flexDirection:"column",gap:5}}>
+      <div className="selector-list" style={{display:"flex",flexDirection:"column",gap:5}}>
         {options.map(opt => {
           const active = value===opt;
           return (
@@ -417,7 +446,7 @@ function CopyField({ label, value, copyKey, copied, onCopy }) {
     <div style={{marginBottom:14}}>
       <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:6}}>
         <span style={{fontSize:10,fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",color:S.muted}}>{label}</span>
-        <button onClick={()=>onCopy(copyKey,value)} style={{
+        <button className="copy-btn" onClick={()=>onCopy(copyKey,value)} style={{
           background: copied?S.greenDim:S.cyanDim,
           border:`1px solid ${copied?"rgba(0,229,138,0.35)":S.cyanBorder}`,
           borderRadius:4, padding:"3px 10px", fontSize:10, fontWeight:700, letterSpacing:"0.08em",
@@ -472,6 +501,16 @@ function SectionHeader({ number, title, sub, accent }) {
   );
 }
 
+/* ── NEXT REFRESH COUNTDOWN — ticks on its own so the whole section doesn't re-render every second ── */
+function NextRefresh({ atRef }) {
+  const [, setTick] = useState(0);
+  useEffect(() => { const id = setInterval(() => setTick(t => t + 1), 1000); return () => clearInterval(id); }, []);
+  if (!atRef.current) return null;
+  const ms = Math.max(0, atRef.current - Date.now());
+  const m = Math.floor(ms / 60000), sec = String(Math.floor((ms % 60000) / 1000)).padStart(2, "0");
+  return <span>next in {m}:{sec}</span>;
+}
+
 /* ── CHANNEL PULSE SECTION ── */
 function ChannelPulseSection() {
   const [subTab, setSubTab] = useState("LIVE SIGNALS");
@@ -482,47 +521,83 @@ function ChannelPulseSection() {
   const [hnError,     setHnError]     = useState(false);
   const [hnFetched,   setHnFetched]   = useState(false);
   const [hnFetchedAt, setHnFetchedAt] = useState(null);
+  const REFRESH_MS = 15 * 60 * 1000;
   const [tlPosts,     setTlPosts]     = useState({});
   const [tlLoading,   setTlLoading]   = useState(false);
   const [tlFetchedAt, setTlFetchedAt] = useState(null);
 
+  // Hacker News is real-time but mostly engineering news, so HN stories must match a business/GTM term.
+  // Bare "AI" / "LLM" alone isn't enough — that's what let WireGuard and game-engine stories through.
   const B2B_KW = [
-    "\\b(ai|artificial intelligence)\\b",
-    "\\bsaas\\b","\\bb2b\\b","\\benterprise sales\\b","\\benterprise software\\b",
-    "\\bsales\\b","\\bmarketing\\b","\\brevenue\\b","\\bcrm\\b",
-    "\\bautomation\\b","\\bworkflow\\b",
-    "\\bllm\\b","\\bmachine learning\\b","\\bgenai\\b","\\bgpt\\b","\\bai agent\\b",
-    "\\bgtm\\b","\\bpipeline\\b","\\bforecast\\b",
-    "\\brevops\\b","\\bdemand gen\\b","\\babm\\b","\\bsdr\\b","\\bsales intelligence\\b",
-    "\\boutbound\\b","\\bprospect\\b","\\bcold email\\b","\\bsales enablement\\b",
-    "\\bhubspot\\b","\\bsalesforce\\b","\\bgong\\b","\\bclari\\b","\\boutreach\\b","\\bsalesloft\\b",
+    "\\bsaas\\b","\\bb2b\\b","\\benterprise\\b","\\bstartups?\\b","\\braises?\\b","\\bfunding\\b","\\bacquir(e|es|ed|ition)\\b",
+    "\\bsales\\b","\\bmarketing\\b","\\brevenue\\b","\\bcrm\\b","\\bgtm\\b","\\bgo-to-market\\b","\\bpricing\\b",
+    "\\bai agents?\\b","\\bagentic\\b","\\bcopilot\\b","\\bopenai\\b","\\banthropic\\b",
+    "\\bpipeline\\b","\\bforecast","\\brevops\\b","\\bdemand gen\\b","\\babm\\b","\\bsdr\\b",
+    "\\boutbound\\b","\\bcold email\\b","\\bseo\\b","\\baeo\\b","\\badvertis",
+    "\\bhubspot\\b","\\bsalesforce\\b","\\bgong\\b","\\bclari\\b","\\bsalesloft\\b","\\bzoominfo\\b",
   ];
   const hnRelevant = t => B2B_KW.some(k => new RegExp(k,"i").test(t));
-  const hnTimeAgo = ts => { const m=Math.floor((Date.now()/1000-ts)/60); return m<60?m+"m ago":m<1440?Math.floor(m/60)+"h ago":Math.floor(m/1440)+"d ago"; };
+  const hnTimeAgo = ts => { const m=Math.max(0,Math.floor((Date.now()/1000-ts)/60)); return m<60?m+"m ago":m<1440?Math.floor(m/60)+"h ago":Math.floor(m/1440)+"d ago"; };
+
+  // News sources for Live Signals. RSS feeds go through rss2json (free tier caches ~1 hour);
+  // Hacker News is queried directly and is real-time.
+  const NEWS_FEEDS = [
+    { key:"TC",  name:"TechCrunch AI", color:"#0A9E50", rss:"https://techcrunch.com/category/artificial-intelligence/feed/" },
+    { key:"MT",  name:"MarTech",       color:"#B45309", rss:"https://martech.org/feed/" },
+    { key:"VRG", name:"The Verge AI",  color:"#7C3AED", rss:"https://www.theverge.com/rss/ai-artificial-intelligence/index.xml" },
+  ];
+  const HN_SRC = { key:"HN", name:"Hacker News", color:"#C2410C" };
+  const prevSignalIds = useRef(null);
+  const nextRefreshAt = useRef(0);
 
   const fetchHNSignals = (silent=false) => {
     if (!silent) { setHnLoading(true); setHnError(false); }
     const now = Math.floor(Date.now() / 1000);
-    const cutoff24h = now - 86400; // stories posted within last 24 hours
-    // Fetch top 60 stories for a bigger pool to filter from
-    fetch("https://hacker-news.firebaseio.com/v0/topstories.json")
+    const cutoff = now - 172800; // last 48 hours
+    const R2J = "https://api.rss2json.com/v1/api.json?rss_url=";
+
+    const rssJobs = NEWS_FEEDS.map(src =>
+      fetch(R2J + encodeURIComponent(src.rss)).then(r => r.json()).then(d => (d.status === "ok" ? d.items : []).map(it => ({
+        id: it.link || it.guid || it.title,
+        title: (it.title || "").replace(/&amp;/g,"&").replace(/&#8217;/g,"’"),
+        url: it.link,
+        time: Math.floor(new Date((it.pubDate || "").replace(" ","T") + "Z").getTime() / 1000),
+        src,
+      })))
+    );
+    const hnJob = fetch("https://hacker-news.firebaseio.com/v0/topstories.json")
       .then(r => r.json())
-      .then(ids => Promise.all(ids.slice(0,60).map(id =>
-        fetch("https://hacker-news.firebaseio.com/v0/item/"+id+".json").then(r => r.json())
+      .then(ids => Promise.all(ids.slice(0,100).map(id =>
+        fetch("https://hacker-news.firebaseio.com/v0/item/"+id+".json").then(r => r.json()).catch(() => null)
       )))
-      .then(stories => {
-        const recent = stories.filter(s => s && s.title && s.type==="story" && s.time >= cutoff24h);
-        const relevant = recent.filter(s => hnRelevant(s.title));
-        // If fewer than 5 relevant recent stories, fall back to last 48h
-        const pool = relevant.length >= 5 ? relevant :
-          stories.filter(s => s && s.title && s.type==="story" && s.time >= (now - 172800) && hnRelevant(s.title));
-        const final = pool.sort((a,b) => b.score - a.score).slice(0, 10);
-        setHnStories(final);
-        setHnLoading(false);
-        setHnFetched(true);
-        setHnFetchedAt(new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}));
-      })
-      .catch(() => { if (!silent) setHnError(true); setHnLoading(false); });
+      .then(stories => stories
+        .filter(s => s && s.title && s.type==="story" && hnRelevant(s.title))
+        .map(s => ({ id:"hn"+s.id, title:s.title, url:s.url || `https://news.ycombinator.com/item?id=${s.id}`,
+                     time:s.time, src:HN_SRC, score:s.score, comments:s.descendants||0 })));
+
+    Promise.allSettled([...rssJobs, hnJob]).then(results => {
+      const ok = results.filter(r => r.status === "fulfilled");
+      if (ok.length === 0) { if (!silent) setHnError(true); setHnLoading(false); return; }
+      const seen = new Set(); const perSrc = {};
+      const merged = ok.flatMap(r => r.value)
+        .filter(s => s.title && s.time && s.time >= cutoff && s.time <= now + 600)
+        .sort((a,b) => b.time - a.time)   // newest first, so the list turns over as news breaks
+        .filter(s => {
+          const k = s.title.toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,60);
+          if (seen.has(k)) return false; seen.add(k);
+          perSrc[s.src.key] = (perSrc[s.src.key]||0) + 1;
+          return perSrc[s.src.key] <= 4;   // keep the mix balanced across sources
+        })
+        .slice(0, 12);
+      const prev = prevSignalIds.current;
+      const withNew = merged.map(s => ({ ...s, isNew: !!prev && !prev.has(s.id) }));
+      prevSignalIds.current = new Set(merged.map(s => s.id));
+      setHnStories(withNew);
+      setHnLoading(false);
+      setHnFetched(true);
+      setHnFetchedAt(new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}));
+      nextRefreshAt.current = Date.now() + REFRESH_MS;
+    });
   };
 
   const fetchLeaderPosts = (silent=false) => {
@@ -535,22 +610,23 @@ function ChannelPulseSection() {
         : fetch(R2J + encodeURIComponent(l.rssUrl))
           .then(r => r.json())
           .then(data => {
-            if (data.status === "ok" && data.items && data.items.length > 0) {
-              const item = [...data.items].sort((a,b) => new Date(b.pubDate) - new Date(a.pubDate))[0];
+            // Only posts this person actually wrote, with a real link — guest posts and link-less podcast episodes are skipped
+            const surname = l.name.split(" ").slice(-1)[0].toLowerCase();
+            const own = (data.items || []).filter(it => it.link && (it.author || "").toLowerCase().includes(surname));
+            if (data.status === "ok" && own.length > 0) {
+              const item = [...own].sort((a,b) => new Date(b.pubDate) - new Date(a.pubDate))[0];
               // Only use the feed item if it's newer than the curated fallback
               if (l.fallbackPost.isoDate && new Date(item.pubDate) < new Date(l.fallbackPost.isoDate)) {
                 return { name:l.name, post:{ url:l.linkedInUrl, ...l.fallbackPost } };
               }
               const strip = html => html ? html.replace(/<[^>]+>/g," ").replace(/https?:\/\/\S+/g,"").replace(/&amp;/g,"&").replace(/\s+/g," ").trim() : "";
               let text = strip(item.description || item.content || "");
-              const ep = text.search(/Ep\.? ?\d+/);
-              if (ep > -1) text = text.slice(ep).replace(/^Ep\.? ?\d+\s*/,"");
               const excerpt = text.slice(0,170);
               return { name:l.name, post:{
                 title:  (item.title || l.fallbackPost.title).replace(/&amp;/g,"&"),
                 excerpt: excerpt ? excerpt + "…" : l.fallbackPost.excerpt,
-                url:    item.link || l.fallbackPost.url || l.linkedInUrl,
-                source: data.feed ? data.feed.title.split("|")[0].trim() : "Blog",
+                url:    item.link,
+                source: l.newsletter || (data.feed ? data.feed.title.split("|")[0].trim() : "Newsletter"),
                 date:   item.pubDate ? new Date(item.pubDate).toLocaleDateString([],{month:"short",year:"numeric"}) : "",
               }};
             }
@@ -569,12 +645,19 @@ function ChannelPulseSection() {
   };
 
   // Auto-fetch HN signals on mount
-  // Fetch on load, then refresh quietly every 15 minutes while the page is open
-  const REFRESH_MS = 15 * 60 * 1000;
+  // Fetch on load, then refresh quietly every 15 minutes while the page is open.
+  // A 30s check (instead of one long interval) survives browser timer throttling in background tabs,
+  // and returning to the tab triggers an immediate refresh if one is due.
   useEffect(() => {
     fetchHNSignals(); fetchLeaderPosts();
-    const id = setInterval(() => { fetchHNSignals(true); fetchLeaderPosts(true); }, REFRESH_MS);
-    const onVisible = () => { if (document.visibilityState === "visible") { fetchHNSignals(true); fetchLeaderPosts(true); } };
+    const refreshIfDue = () => {
+      if (nextRefreshAt.current && Date.now() >= nextRefreshAt.current) {
+        nextRefreshAt.current = Date.now() + REFRESH_MS;
+        fetchHNSignals(true); fetchLeaderPosts(true);
+      }
+    };
+    const id = setInterval(refreshIfDue, 30000);
+    const onVisible = () => { if (document.visibilityState === "visible") refreshIfDue(); };
     document.addEventListener("visibilitychange", onVisible);
     return () => { clearInterval(id); document.removeEventListener("visibilitychange", onVisible); };
   }, []);
@@ -612,37 +695,37 @@ function ChannelPulseSection() {
   // Newsletter & podcast voices in AI + B2B GTM — every entry has a working public RSS feed (verified Dec 2026).
   // fallbackPost = latest issue at time of writing; the live feed replaces it whenever a newer item exists.
   const LEADERS = [
-    { name:"Emily Kramer",   title:"Founder",              company:"MKT1", signal:"green", signalText:"B2B Marketing × AI",
+    { name:"Emily Kramer",   title:"Founder",              company:"MKT1", newsletter:"MKT1 Newsletter", signal:"green", signalText:"B2B Marketing × AI",
       tags:["B2B Marketing","AI Workflows","Startups"],
       linkedInUrl:"https://www.linkedin.com/in/emilykramer/",
       rssUrl:"https://newsletter.mkt1.co/feed",
       fallbackPost:{ title:"New in the MKT1 MCP: Budget, forecast & creator brief skills", excerpt:"First edition of the MKT1 MCP Changelog — new budget, forecast, and creator-brief skills for marketers running MKT1 inside their AI tools.", source:"MKT1 Newsletter", url:"https://newsletter.mkt1.co/p/mkt1-mcp-changelog-december-2026", date:"Dec 2026", isoDate:"2026-12-02" },
     },
-    { name:"Kyle Poyar",     title:"Founder",              company:"Growth Unhinged", signal:"green", signalText:"SaaS Growth Data",
+    { name:"Kyle Poyar",     title:"Founder",              company:"Growth Unhinged", newsletter:"Growth Unhinged", signal:"green", signalText:"SaaS Growth Data",
       tags:["PLG","Pricing","SaaS Benchmarks"],
       linkedInUrl:"https://www.linkedin.com/in/kyle-poyar/",
       rssUrl:"https://growthunhinged.com/feed",
       fallbackPost:{ title:"The SaaSpocalypse, by the numbers", excerpt:"New 2026 SaaS growth benchmarks via ChartMogul data.", source:"Growth Unhinged", url:"https://www.growthunhinged.com/p/saas-growth-benchmarks-2026", date:"Dec 2026", isoDate:"2026-12-02" },
     },
-    { name:"Jason Lemkin",   title:"Founder",              company:"SaaStr", signal:"green", signalText:"B2B SaaS Authority",
+    { name:"Jason Lemkin",   title:"Founder",              company:"SaaStr", newsletter:"SaaStr", signal:"green", signalText:"B2B SaaS Authority",
       tags:["SaaS","AI Agents","B2B Community"],
       linkedInUrl:"https://www.linkedin.com/in/jasonmlemkin/",
       rssUrl:"https://www.saastr.com/feed/",
       fallbackPost:{ title:"Being a system of record helps with retention. But alone, it won't equal growth", excerpt:"ServiceTitan just shut off Podium's integration for ~1,000 shared customers after a nine-year partnership. It's less a breakup than a case study in what owning the record can — and can't — do for you.", source:"SaaStr", url:"https://www.saastr.com/being-a-system-of-record-helps-with-retention-but-alone-it-wont-equal-growth/", date:"Sep 2026", isoDate:"2026-09-22" },
     },
-    { name:"Ethan Mollick",  title:"Professor",            company:"Wharton", signal:"green", signalText:"AI at Work",
+    { name:"Ethan Mollick",  title:"Professor",            company:"Wharton", newsletter:"One Useful Thing", signal:"green", signalText:"AI at Work",
       tags:["AI Adoption","Agents","Org Design"],
       linkedInUrl:"https://www.linkedin.com/in/emollick/",
       rssUrl:"https://www.oneusefulthing.org/feed",
       fallbackPost:{ title:"The Organizational AI Gap", excerpt:"Single-player AIs in a multiplayer world.", source:"One Useful Thing", url:"https://www.oneusefulthing.org/p/the-organizational-ai-gap", date:"Nov 2026", isoDate:"2026-11-30" },
     },
-    { name:"Kipp Bodnar",    title:"CMO",                  company:"HubSpot", signal:"amber", signalText:"B2B Marketing Voice",
-      tags:["Demand Gen","AI Marketing","Content Strategy"],
-      linkedInUrl:"https://www.linkedin.com/in/kippbodnar/",
-      rssUrl:"https://feeds.megaphone.fm/marketingagainstthegrain",
-      fallbackPost:{ title:"Give us 30 minutes & we'll rebuild your marketing", excerpt:"HubSpot lost 140 million visits in a year and still grew demand gen 20%. Kipp and Kieran break down why the old marketing rules no longer work — and the new playbooks that do.", source:"Marketing Against the Grain", url:"https://marketingagainstthegrain.com/", date:"Sep 2026", isoDate:"2026-09-22" },
+    { name:"Elena Verna",    title:"Head of Growth",       company:"Lovable", newsletter:"Elena's Growth Scoop", signal:"green", signalText:"AI-Native Growth",
+      tags:["PLG","AI Pricing","Growth Strategy"],
+      linkedInUrl:"https://www.linkedin.com/in/elenaverna/",
+      rssUrl:"https://www.elenaverna.com/feed",
+      fallbackPost:{ title:"How did Lovable grow so fast?", excerpt:"Introducing: The Whitewater Framework.", source:"Elena's Growth Scoop", url:"https://www.elenaverna.com/p/how-did-lovable-grow-so-fast", date:"Nov 2026", isoDate:"2026-11-19" },
     },
-    { name:"Dave Gerhardt",  title:"Founder & CEO",        company:"Exit Five", signal:"amber", signalText:"B2B Marketing Community",
+    { name:"Dave Gerhardt",  title:"Founder & CEO",        company:"Exit Five", newsletter:"Exit Five", signal:"amber", signalText:"B2B Marketing Community",
       tags:["B2B Marketing","Founder Brand","Community"],
       linkedInUrl:"https://www.linkedin.com/in/davegerhardt/",
       rssUrl:"https://www.exitfive.com/feed",
@@ -654,7 +737,7 @@ function ChannelPulseSection() {
   return (
     <div id="channel-pulse" style={{background:S.surface,padding:"72px 36px"}}>
       <div style={{maxWidth:1200,margin:"0 auto"}}>
-        <SectionHeader number="03" accent="MARKET INTEL" title="Market Intelligence Dashboard" sub="Live B2B and AI market signals via Hacker News API — no key required. Competitive positioning, channel allocation, and real practitioners in the AI & B2B SaaS space with live trending signals matched to their topic area." />
+        <SectionHeader number="03" accent="MARKET INTEL" title="Market Intelligence Dashboard" sub="Live AI and GTM news from TechCrunch, MarTech, The Verge, and Hacker News, plus the latest issues from six newsletter voices — refreshed automatically. Competitive positioning and channel allocation round it out." />
 
         <SubTab tabs={["LIVE SIGNALS","COMPETITOR GRID","CHANNEL MIX","THOUGHT LEADERS"]} active={subTab} onSelect={setSubTab} />
 
@@ -674,7 +757,7 @@ function ChannelPulseSection() {
                   <tr style={{borderBottom:`1px solid ${S.border}`,background:S.surface}}>
                     <th style={{padding:"12px 20px",fontSize:10,fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",color:S.muted,textAlign:"left",minWidth:200}}>Platform</th>
                     {cols.map(c=>(
-                      <th key={c} style={{padding:"12px 14px",fontSize:9,fontWeight:700,letterSpacing:"0.08em",textTransform:"uppercase",color:S.muted,textAlign:"center",minWidth:90}}>{c}</th>
+                      <th key={c} style={{padding:"12px 14px",fontSize:10,fontWeight:700,letterSpacing:"0.08em",textTransform:"uppercase",color:S.muted,textAlign:"center",minWidth:90}}>{c}</th>
                     ))}
                   </tr>
                 </thead>
@@ -778,7 +861,7 @@ function ChannelPulseSection() {
                             </div>
                           </div>
                         </div>
-                        <div style={{display:"inline-flex",alignItems:"center",gap:5,fontSize:9,fontWeight:700,letterSpacing:"0.07em",textTransform:"uppercase",background:`${sc}15`,border:`1px solid ${sc}40`,color:sc,padding:"3px 9px",borderRadius:100,whiteSpace:"nowrap",flexShrink:0,marginLeft:8}}>
+                        <div style={{display:"inline-flex",alignItems:"center",gap:5,fontSize:10,fontWeight:700,letterSpacing:"0.07em",textTransform:"uppercase",background:`${sc}15`,border:`1px solid ${sc}40`,color:sc,padding:"3px 9px",borderRadius:100,whiteSpace:"nowrap",flexShrink:0,marginLeft:8}}>
                           <span style={{width:5,height:5,borderRadius:"50%",background:sc,display:"inline-block"}} />
                           {l.signalText}
                         </div>
@@ -787,7 +870,7 @@ function ChannelPulseSection() {
                       {/* Followers + tags */}
                       <div style={{display:"flex",gap:5,flexWrap:"wrap",marginBottom:14}}>
                         {l.tags.map(tag=>(
-                          <span key={tag} style={{fontSize:9,fontWeight:600,background:S.cyanDim,border:`1px solid ${S.cyanBorder}`,color:S.cyan,padding:"2px 9px",borderRadius:100}}>{tag}</span>
+                          <span key={tag} style={{fontSize:10,fontWeight:600,background:S.cyanDim,border:`1px solid ${S.cyanBorder}`,color:S.cyan,padding:"2px 9px",borderRadius:100}}>{tag}</span>
                         ))}
                       </div>
 
@@ -800,7 +883,7 @@ function ChannelPulseSection() {
                               {post ? `Latest — ${post.source}` : "Loading…"}
                             </span>
                           </div>
-                          {post?.date && <span style={{fontSize:9,color:S.muted}}>{post.date}</span>}
+                          {post?.date && <span style={{fontSize:10,color:S.muted}}>{post.date}</span>}
                         </div>
                         {post ? (
                           <a href={post.url || l.linkedInUrl} target="_blank" rel="noopener"
@@ -829,8 +912,8 @@ function ChannelPulseSection() {
           <div>
             <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:20,flexWrap:"wrap",gap:12}}>
               <div>
-                <div style={{fontSize:13,fontWeight:700,color:S.text,marginBottom:4}}>Live B2B &amp; AI Signals — Hacker News Top Stories</div>
-                <div style={{fontSize:11,color:S.muted}}>Top B2B, AI &amp; SaaS stories from the last 24h · auto-refreshes every 15 min</div>
+                <div style={{fontSize:13,fontWeight:700,color:S.text,marginBottom:4}}>Live B2B &amp; AI Signals — TechCrunch, MarTech, The Verge, Hacker News</div>
+                <div style={{fontSize:11,color:S.muted}}>Newest AI &amp; GTM stories first · auto-refreshes every 15 min · <NextRefresh atRef={nextRefreshAt} /></div>
               </div>
               <div style={{display:"flex",alignItems:"center",gap:10}}>
                 {hnFetchedAt && <span style={{fontSize:10,color:S.muted}}>Updated {hnFetchedAt}</span>}
@@ -843,13 +926,13 @@ function ChannelPulseSection() {
             {hnLoading && (
               <div style={{textAlign:"center",padding:"48px 20px",color:S.muted,background:S.surface,borderRadius:10,border:`1px solid ${S.border}`}}>
                 <div style={{fontSize:13,fontWeight:700,color:S.text,marginBottom:6}}>Fetching live signals…</div>
-                <div style={{fontSize:11,color:S.light}}>news.ycombinator.com Firebase API</div>
+                <div style={{fontSize:11,color:S.light}}>TechCrunch AI · MarTech · The Verge AI · Hacker News</div>
               </div>
             )}
 
             {hnError && !hnLoading && (
               <div style={{textAlign:"center",padding:"40px 20px",background:S.surface,borderRadius:10,border:`1px solid ${S.border}`}}>
-                <div style={{fontSize:13,fontWeight:700,color:S.red,marginBottom:8}}>Could not reach Hacker News API</div>
+                <div style={{fontSize:13,fontWeight:700,color:S.red,marginBottom:8}}>Could not reach the news sources</div>
                 <div style={{fontSize:11,color:S.muted,marginBottom:16}}>Check your connection or try refreshing</div>
                 <button onClick={() => fetchHNSignals()} style={{background:S.cyanDim,border:`1px solid ${S.cyanBorder}`,borderRadius:6,padding:"8px 18px",fontSize:11,fontWeight:700,color:S.cyan,cursor:"pointer"}}>Try Again</button>
               </div>
@@ -858,23 +941,24 @@ function ChannelPulseSection() {
             {!hnLoading && !hnError && hnStories.length > 0 && (
               <div style={{display:"flex",flexDirection:"column",gap:10,marginBottom:20}}>
                 {hnStories.map((s,i) => (
-                  <a key={s.id} href={s.url || `https://news.ycombinator.com/item?id=${s.id}`} target="_blank" rel="noopener"
-                    style={{display:"block",background:S.bg,border:`1px solid ${S.border}`,borderRadius:10,padding:"14px 18px",textDecoration:"none",transition:"border-color 0.15s"}}
+                  <a key={s.id} href={s.url} target="_blank" rel="noopener"
+                    style={{display:"block",background:s.isNew?"rgba(0,153,204,0.04)":S.bg,border:`1px solid ${s.isNew?S.cyanBorder:S.border}`,borderRadius:10,padding:"14px 18px",textDecoration:"none",transition:"border-color 0.15s"}}
                     onMouseOver={e=>e.currentTarget.style.borderColor=S.cyan}
-                    onMouseOut={e=>e.currentTarget.style.borderColor=S.border}>
+                    onMouseOut={e=>e.currentTarget.style.borderColor=s.isNew?S.cyanBorder:S.border}>
                     <div style={{display:"flex",alignItems:"flex-start",gap:14}}>
-                      <div style={{background:i<3?S.cyanDim:S.surface,border:`1px solid ${i<3?S.cyanBorder:S.border}`,borderRadius:8,padding:"8px 10px",textAlign:"center",flexShrink:0,minWidth:44}}>
-                        <div style={{fontSize:15,fontWeight:900,color:i<3?S.cyan:S.muted,lineHeight:1}}>{s.score}</div>
-                        <div style={{fontSize:9,color:S.light,fontWeight:600,letterSpacing:"0.08em"}}>PTS</div>
+                      <div title={s.src.name} style={{background:`${s.src.color}14`,border:`1px solid ${s.src.color}40`,borderRadius:8,padding:"8px 6px",textAlign:"center",flexShrink:0,minWidth:44}}>
+                        <div style={{fontSize:12,fontWeight:900,color:s.src.color,lineHeight:1}}>{s.src.key}</div>
                       </div>
                       <div style={{flex:1,minWidth:0}}>
-                        <div style={{fontSize:13,fontWeight:600,color:S.text,lineHeight:1.4,marginBottom:5}}>{s.title}</div>
+                        <div style={{fontSize:13,fontWeight:600,color:S.text,lineHeight:1.4,marginBottom:5}}>
+                          {s.isNew && <span style={{fontSize:10,fontWeight:800,letterSpacing:"0.08em",color:"#fff",background:S.cyanDeep,padding:"2px 6px",borderRadius:4,marginRight:8,verticalAlign:"middle"}}>NEW</span>}
+                          {s.title}
+                        </div>
                         <div style={{display:"flex",gap:10,flexWrap:"wrap",alignItems:"center"}}>
-                          <span style={{fontSize:10,color:S.muted}}>{s.url?s.url.replace(/https?:\/\//,"").split("/")[0].replace("www.",""):"news.ycombinator.com"}</span>
+                          <span style={{fontSize:10,color:S.muted,fontWeight:600}}>{s.src.name}</span>
                           <span style={{color:S.border,fontSize:10}}>·</span>
                           <span style={{fontSize:10,color:S.muted}}>{hnTimeAgo(s.time)}</span>
-                          <span style={{color:S.border,fontSize:10}}>·</span>
-                          <span style={{fontSize:10,color:S.muted}}>{s.descendants||0} comments</span>
+                          {s.src.key==="HN" && <><span style={{color:S.border,fontSize:10}}>·</span><span style={{fontSize:10,color:S.muted}}>{s.score} pts · {s.comments} comments</span></>}
                         </div>
                       </div>
                     </div>
@@ -885,28 +969,29 @@ function ChannelPulseSection() {
 
             {!hnLoading && !hnError && hnFetched && hnStories.length === 0 && (
               <div style={{textAlign:"center",padding:"32px",color:S.muted,fontSize:12,background:S.surface,borderRadius:10,marginBottom:20}}>
-                No relevant B2B/AI stories in the current top 60 — refresh in a few minutes.
+                No B2B/AI stories found right now — try refreshing in a few minutes.
               </div>
             )}
 
             {!hnFetched && !hnLoading && (
               <div style={{textAlign:"center",padding:"48px 20px",background:S.surface,borderRadius:10,border:`1px dashed ${S.border}`,marginBottom:20}}>
                 <div style={{fontSize:13,fontWeight:700,color:S.text,marginBottom:8}}>Live Market Signal Feed</div>
-                <div style={{fontSize:12,color:S.muted,marginBottom:16,maxWidth:400,margin:"0 auto 16px"}}>Fetches trending B2B, AI, and SaaS stories from Hacker News in real time — no API key needed.</div>
+                <div style={{fontSize:12,color:S.muted,marginBottom:16,maxWidth:400,margin:"0 auto 16px"}}>Pulls the newest AI and GTM stories from TechCrunch, MarTech, The Verge, and Hacker News — no API key needed.</div>
                 <button onClick={() => fetchHNSignals()} style={{background:S.cyan,border:"none",borderRadius:8,padding:"10px 24px",fontSize:12,fontWeight:800,color:"#09090F",cursor:"pointer",letterSpacing:"0.06em"}}>LOAD LIVE SIGNALS</button>
               </div>
             )}
 
             <div style={{padding:"14px 18px",background:S.cyanDim,border:`1px solid ${S.cyanBorder}`,borderRadius:10}}>
-              <div style={{fontSize:10,fontWeight:700,color:S.cyan,letterSpacing:"0.08em",marginBottom:8}}>FREE DATA SOURCES — PRODUCTION UPGRADE PATH</div>
+              <div style={{fontSize:10,fontWeight:700,color:S.cyan,letterSpacing:"0.08em",marginBottom:8}}>DATA SOURCES — LIVE NOW + CANDIDATES FOR A PRODUCTION BUILD</div>
               <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
                 {[
                   {name:"HackerNews API",  note:"Live now · No key · Firebase JSON"},
-                  {name:"Reddit API",      note:"Free tier · r/marketing r/saas r/sales"},
-                  {name:"NewsAPI.org",     note:"100 req/day free · B2B headlines"},
-                  {name:"SparkToro",       note:"Audience intel · Free tier"},
-                  {name:"SimilarWeb",      note:"Traffic + channel share · Free tier"},
-                  {name:"Google Trends",   note:"Keyword momentum · Free · No key"},
+                  {name:"TechCrunch · MarTech · The Verge", note:"Live now · RSS via rss2json"},
+                  {name:"Newsletter RSS (6)", note:"Live now · author-filtered"},
+                  {name:"Reddit",          note:"Candidate · r/marketing r/saas r/sales"},
+                  {name:"SparkToro",       note:"Candidate · audience intel"},
+                  {name:"SimilarWeb",      note:"Candidate · traffic + channel share"},
+                  {name:"Google Trends",   note:"Candidate · keyword momentum"},
                 ].map(d=>(
                   <div key={d.name} style={{background:S.bg,border:`1px solid ${S.cyanBorder}`,borderRadius:8,padding:"7px 12px"}}>
                     <div style={{fontSize:11,fontWeight:700,color:S.text}}>{d.name}</div>
@@ -1778,7 +1863,7 @@ For a big share of the market, that shouldn't be a differentiator. But here we a
   },
 };
 
-function personalizeCopy(content, vertical, persona, platform) {
+function personalizeCopy(content, vertical, persona, platform, goal) {
   if (!content) return content;
   const v = VERTICAL_CONTEXT[vertical];
   const p = PERSONA_CONTEXT[persona];
@@ -1791,8 +1876,12 @@ function personalizeCopy(content, vertical, persona, platform) {
   const longForm = platform === "LinkedIn" || platform === "Newsletter";
   const body = longForm ? `${content.body}\n\nIllustrative proof: ${v.proof} — focused on ${v.metric}.` : content.body;
 
-  const cta = p.cta;
-  const meta = `[${p.tag} · ${v.tag}] ${content.meta || ""}`.trim();
+  // The goal + platform decide the CTA (persona CTAs read wrong on TikTok, X, etc.)
+  const cta = (GOAL_CTA[platform] && GOAL_CTA[platform][goal]) || content.cta;
+
+  const adapted = content.writtenFor && content.writtenFor !== goal
+    ? ` · Post written for a ${content.writtenFor} goal; CTA adapted for ${goal}` : "";
+  const meta = `[${p.tag} · ${v.tag}] ${content.meta || ""}${adapted}`.trim();
 
   return { ...content, altHook, body, cta, meta };
 }
@@ -1909,13 +1998,22 @@ function generateForPlatform(topic, platform, goal) {
 
 function getContentEngine(topic, platform, goal) {
   const key = `${topic}|${platform}|${goal}`;
-  if (CE_CONTENT[key]) return CE_CONTENT[key];
-  // Same topic + platform but different goal
+  if (CE_CONTENT[key]) return { ...CE_CONTENT[key], writtenFor: goal };
+  // Same topic + platform, written for a different goal — reuse the hand-written post, but say so (CTA is adapted below)
   const sameTopicPlatform = Object.keys(CE_CONTENT).find(k => k.startsWith(`${topic}|${platform}|`));
-  if (sameTopicPlatform) return CE_CONTENT[sameTopicPlatform];
-  // No hardcoded variant — generate platform-native content
-  return generateForPlatform(topic, platform, goal);
+  if (sameTopicPlatform) return { ...CE_CONTENT[sameTopicPlatform], writtenFor: sameTopicPlatform.split("|")[2] };
+  // No hand-written variant — compose from topic facts + goal angle
+  return { ...generateForPlatform(topic, platform, goal), writtenFor: goal, composed: true };
 }
+
+/* ── CTA by platform × goal — the goal decides the ask, the platform decides the wording ── */
+const GOAL_CTA = {
+  "X Thread":        { Authority:"Follow for one revenue-intelligence breakdown a week.", Awareness:"Repost if your team needs to see this.", Conversion:"DM me \"signal\" and I'll send the full breakdown.", Engagement:"Reply with your take — I read every one.", Launch:"Early access is open — link in bio." },
+  "LinkedIn":        { Authority:"Follow for weekly breakdowns on what actually moves B2B revenue.", Awareness:"Share this with a revenue leader who needs it.", Conversion:"Comment \"audit\" and I'll send you the full framework.", Engagement:"What's your take? Drop it in the comments.", Launch:"Early access is open — link in the comments." },
+  "TikTok Script":   { Authority:"Follow for more on what actually moves B2B revenue.", Awareness:"Send this to the sales leader in your life.", Conversion:"Link in bio — book a 20-minute walkthrough.", Engagement:"Comment your biggest pipeline headache.", Launch:"It's live — link in bio." },
+  "YouTube Outline": { Authority:"Subscribe for weekly revenue-intelligence breakdowns.", Awareness:"Share this with your RevOps team.", Conversion:"Link in the description — book a revenue architecture review.", Engagement:"Tell me in the comments what you'd want covered next.", Launch:"Early access link in the description." },
+  "Newsletter":      { Authority:"Forward this to a revenue leader who'd find it useful.", Awareness:"Know someone who should read this? Forward it.", Conversion:"Reply \"framework\" and I'll send the full breakdown.", Engagement:"Hit reply with your take — I read every one.", Launch:"Reply \"early\" to get early access." },
+};
 
 const PLATFORM_META = {
   "X Thread":       { icon:"𝕏", color:"#000000", label:"X THREAD",       hint:"Threads · No hashtag spam · One idea per tweet" },
@@ -1934,70 +2032,13 @@ function ContentEngineSection() {
   const [result,   setResult]   = useState(null);
   const [loading,  setLoading]  = useState(false);
   const [copied,   setCopied]   = useState({});
-  const [sourceContent,   setSourceContent]   = useState("");
-  const [sourceExtracted, setSourceExtracted] = useState(false);
   const outputRef = useRef(null);
-
-  const extractFromSource = () => {
-    if (!sourceContent.trim()) return;
-    const txt = sourceContent.toLowerCase();
-    // Whole-word matching; a trailing "*" marks a stem (e.g. "manufactur*"). Optional weight: ["launch",2].
-    const esc = x => x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
-    const hit = term => {
-      const stem = term.endsWith("*"); const t = stem ? term.slice(0,-1) : term;
-      const tail = !stem && /\w$/.test(t) ? "\\b" : "";
-      return new RegExp("(^|[^a-z0-9])" + esc(t) + tail, "i").test(txt);
-    };
-    const pick = (arr) => {
-      let best=null, top=0;
-      arr.forEach(({kws,val})=>{
-        const sc = kws.reduce((n,k)=>{ const [term,w] = Array.isArray(k)?k:[k,1]; return n + (hit(term)?w:0); },0);
-        if(sc>top){top=sc;best=val;}
-      });
-      return best;
-    };
-    const t = pick([
-      {kws:["forecast","accuracy","predict","94%","number"],         val:"94% Forecast Accuracy"},
-      {kws:["explainab*","black box","black-box","trust","agents","agentic","gong","conversation intelligence"], val:"Explainable Revenue AI"},
-      {kws:["pipeline review","8 minute","meeting","report"],        val:"Pipeline Review in 8 Minutes"},
-      {kws:["deal velocity","28%","sales cycle","stall*","speed"],                  val:"28% Deal Velocity Gain"},
-      {kws:["crm","agnostic","architecture","integrat*","stack","hubspot","pipedrive"],     val:"CRM-Agnostic Architecture"},
-    ]);
-    const p = pick([
-      {kws:["cro","chief revenue","revenue leader","board"],         val:"CRO / Chief Revenue"},
-      {kws:["vp sales","vp of sales","sales leader","quota"],        val:"VP of Sales"},
-      {kws:["revops","revenue operations","forecast process"],       val:"RevOps Director"},
-      {kws:["enablement","coaching","training","reps"],               val:"Sales Enablement"},
-      {kws:["cfo","finance","budget","fp&a"],                        val:"CFO / Finance"},
-    ]);
-    const v = pick([
-      {kws:["saas","software","arr","nrr","churn"],                  val:"SaaS / Technology"},
-      {kws:["bank*","fintech","wealth","aum","financial","credit union*"],            val:"Financial Services"},
-      {kws:["health*","clinical","medtech","pharma*","hospital*"],                 val:"Healthcare & Life Sciences"},
-      {kws:["manufactur*","industrial","oem","supply chain"],         val:"Manufacturing & Industrial"},
-      {kws:["consulting","professional services","advisory"],        val:"Professional Services"},
-    ]);
-    const g = pick([
-      {kws:["authority","thought lead*","expert*","insight*"],          val:"Authority"},
-      {kws:["awareness","introduc*","reach"],                   val:"Awareness"},
-      {kws:["convert*","conversion","demo*","sign up","trial"],                     val:"Conversion"},
-      {kws:["engag*","comment*","question*","community"],               val:"Engagement"},
-      {kws:[["launch*",2],["release*",2],["new product",2],["announc*",1]],                       val:"Launch"},
-    ]);
-    if(t) setTopic(t);
-    if(p) setPersona(p);
-    if(v) setVertical(v);
-    if(g) setGoal(g);
-    setResult(null);
-    setSourceExtracted(true);
-    setTimeout(()=>setSourceExtracted(false), 3000);
-  };
 
   const handleGenerate = () => {
     setLoading(true);
     setTimeout(() => {
       const base = getContentEngine(topic, platform, goal);
-      setResult(personalizeCopy(base, vertical, persona, platform));
+      setResult(personalizeCopy(base, vertical, persona, platform, goal));
       setLoading(false);
       setTimeout(() => { if (outputRef.current) outputRef.current.scrollIntoView({ behavior:"smooth", block:"nearest" }); }, 100);
     }, 500);
@@ -2049,28 +2090,6 @@ function ContentEngineSection() {
       <div className="studio-layout" style={{minHeight:620}}>
         {/* Left panel */}
         <div className="studio-left-panel" style={{width:280,flexShrink:0,padding:"28px 24px",borderRight:`1px solid ${S.border}`,background:S.surface,overflowY:"auto"}}>
-          {/* Source Content Ingestion */}
-          <div style={{marginBottom:20}}>
-            <div style={{fontSize:10,fontWeight:700,letterSpacing:"0.12em",textTransform:"uppercase",color:S.cyan,marginBottom:6}}>SOURCE CONTENT</div>
-            <div style={{fontSize:10,color:S.muted,lineHeight:1.6,marginBottom:8}}>Paste a transcript, article, or talking points — engine auto-detects topic, persona, vertical &amp; goal.</div>
-            <textarea
-              value={sourceContent}
-              onChange={e=>{setSourceContent(e.target.value);setSourceExtracted(false);}}
-              rows={4}
-              placeholder={"Paste transcript, article, or talking points — e.g. 'Our CRO saw 94% forecast accuracy last quarter with zero CRM changes…'"}
-              style={{width:"100%",background:S.surface,border:`1px solid ${S.border}`,borderRadius:8,padding:"9px 11px",fontSize:11,color:S.text,fontFamily:"Inter,sans-serif",resize:"vertical",lineHeight:1.5,boxSizing:"border-box"}}
-            />
-            <button onClick={extractFromSource} disabled={!sourceContent.trim()} style={{
-              width:"100%",marginTop:7,
-              background:sourceExtracted?"rgba(5,150,105,0.12)":sourceContent.trim()?S.cyanDim:S.surface,
-              border:`1px solid ${sourceExtracted?"rgba(5,150,105,0.4)":sourceContent.trim()?S.cyanBorder:S.border}`,
-              borderRadius:7,padding:"9px",fontSize:11,fontWeight:800,letterSpacing:"0.08em",textTransform:"uppercase",
-              color:sourceExtracted?S.green:sourceContent.trim()?S.cyan:S.light,
-              cursor:sourceContent.trim()?"pointer":"default",transition:"all 0.2s",
-            }}>{sourceExtracted?"✓ AUTO-CONFIGURED":"↳ EXTRACT & AUTO-CONFIGURE"}</button>
-            {sourceExtracted&&<div style={{marginTop:6,fontSize:10,color:S.green,textAlign:"center"}}>Topic · Persona · Vertical · Goal updated ↓</div>}
-          </div>
-          <div style={{height:1,background:S.border,margin:"4px 0 18px"}} />
 
           <SelectorGroup label="Topic Anchor"    options={CE_TOPICS}    value={topic}    onChange={v => { setTopic(v);    setResult(null); }} />
           <SelectorGroup label="Goal"            options={CE_GOALS}     value={goal}     onChange={v => { setGoal(v);     setResult(null); }} />
@@ -2093,8 +2112,8 @@ function ContentEngineSection() {
             }}>↺ RESET</button>
           )}
           <div style={{marginTop:18, fontSize:11, color:S.light, textAlign:"center", lineHeight:1.7}}>
-            {Object.keys(CE_CONTENT).length} base variants · {CE_PLATFORMS.length} platforms<br/>
-            <span style={{color:S.cyan, fontWeight:600}}>{CE_VERTICALS.length} verticals × {CE_PERSONAS.length} personas</span>
+            {Object.keys(CE_CONTENT).length} hand-written posts · {CE_PLATFORMS.length} platforms<br/>
+            <span style={{color:S.cyan, fontWeight:600}}>Goal sets the CTA · vertical adds proof · persona adds an alt opener</span>
           </div>
         </div>
 
@@ -2105,10 +2124,10 @@ function ContentEngineSection() {
               <div style={{width:72,height:72,background:S.cyanDim,border:`1px solid ${S.cyanBorder}`,borderRadius:18,display:"flex",alignItems:"center",justifyContent:"center",fontSize:28,marginBottom:20}}>✍</div>
               <div style={{fontSize:20,fontWeight:700,color:S.text,marginBottom:10}}>Configure your content machine</div>
               <div style={{fontSize:14,color:S.muted,maxWidth:480,lineHeight:1.65}}>
-                Paste <span style={{color:S.cyan,fontWeight:600}}>source content</span> to auto-configure, or manually pick a <span style={{color:S.cyan,fontWeight:600}}>topic</span>, <span style={{color:S.cyan,fontWeight:600}}>goal</span>, <span style={{color:S.green,fontWeight:600}}>vertical</span>, and <span style={{color:S.amber,fontWeight:600}}>persona</span> — then click <span style={{color:S.cyan,fontWeight:600}}>GENERATE CONTENT</span> for ICP-tailored copy ready to post.
+                Pick a <span style={{color:S.cyan,fontWeight:600}}>topic</span>, <span style={{color:S.cyan,fontWeight:600}}>goal</span>, <span style={{color:S.green,fontWeight:600}}>vertical</span>, and <span style={{color:S.amber,fontWeight:600}}>persona</span> — then click <span style={{color:S.cyan,fontWeight:600}}>GENERATE CONTENT</span> for ICP-tailored copy ready to post.
               </div>
               <div style={{display:"flex",gap:8,marginTop:24,flexWrap:"wrap",justifyContent:"center"}}>
-                {["Source Content Ingestion","Platform-Native Drafts","Vertical-Tailored Copy","Persona-Specific CTAs","Hook + Body + CTA"].map(f => (
+                {["Platform-Native Drafts","Vertical-Tailored Copy","Persona-Specific CTAs","Hook + Body + CTA"].map(f => (
                   <span key={f} style={{fontSize:11,fontWeight:600,color:S.muted,background:S.surface,border:`1px solid ${S.border}`,padding:"6px 14px",borderRadius:100}}>{f}</span>
                 ))}
               </div>
@@ -2133,7 +2152,7 @@ function ContentEngineSection() {
                   </div>
                   <div style={{fontSize:17,fontWeight:700,color:S.text}}>{topic}</div>
                 </div>
-                <button onClick={() => copy("_all", `HOOK:\n${result.hook}\n\nBODY:\n${result.body}\n\nCTA:\n${result.cta}`)} style={{
+                <button onClick={() => copy("_all", `${result.body.includes(result.hook.replace(/^\[[^\]]*\]\s*/,"").replace(/^"|"$/g,"").trim()) ? "" : result.hook + "\n\n"}${result.body}\n\n${result.cta}`)} style={{
                   background:copied["_all"] ? S.greenDim : S.cyanDim,
                   border:`1px solid ${copied["_all"] ? "rgba(5,150,105,0.3)" : S.cyanBorder}`,
                   borderRadius:6, padding:"8px 18px", fontSize:11, fontWeight:700,
@@ -2146,7 +2165,7 @@ function ContentEngineSection() {
               <div className="card-hover" style={{background:"#fff",border:`1px solid ${S.border}`,borderRadius:12,overflow:"hidden",marginBottom:16,boxShadow:"0 1px 4px rgba(0,0,0,0.05)"}}>
                 <div style={{padding:"12px 24px",borderBottom:`1px solid ${S.border}`,background:S.cyanDim,display:"flex",alignItems:"center",justifyContent:"space-between"}}>
                   <span style={{fontSize:10,fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",color:S.cyan}}>🪝 HOOK / OPENING LINE</span>
-                  <button onClick={() => copy("hook", result.hook)} style={{
+                  <button className="copy-btn" onClick={() => copy("hook", result.hook)} style={{
                     background:copied["hook"] ? S.greenDim : "transparent",
                     border:`1px solid ${copied["hook"] ? "rgba(5,150,105,0.3)" : S.cyanBorder}`,
                     borderRadius:4, padding:"3px 10px", fontSize:10, fontWeight:700,
@@ -2165,22 +2184,22 @@ function ContentEngineSection() {
               <div className="card-hover" style={{background:"#fff",border:`1px solid ${S.border}`,borderRadius:12,overflow:"hidden",marginBottom:16,boxShadow:"0 1px 4px rgba(0,0,0,0.05)"}}>
                 <div style={{padding:"12px 24px",borderBottom:`1px solid ${S.border}`,background:S.surface,display:"flex",alignItems:"center",justifyContent:"space-between"}}>
                   <span style={{fontSize:10,fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",color:S.muted}}>📝 FULL CONTENT</span>
-                  <button onClick={() => copy("body", result.body)} style={{
+                  <button className="copy-btn" onClick={() => copy("body", result.body)} style={{
                     background:copied["body"] ? S.greenDim : S.cyanDim,
                     border:`1px solid ${copied["body"] ? "rgba(5,150,105,0.3)" : S.cyanBorder}`,
                     borderRadius:4, padding:"3px 10px", fontSize:10, fontWeight:700,
                     color:copied["body"] ? S.green : S.cyan, transition:"all 0.15s",
                   }}>{copied["body"] ? "COPIED ✓" : "COPY"}</button>
                 </div>
-                <div style={{padding:"20px 24px",fontSize:13,color:S.text,lineHeight:1.8,whiteSpace:"pre-line",maxHeight:420,overflowY:"auto"}}>{result.body}</div>
+                <div style={{padding:"20px 24px",fontSize:13,color:S.text,lineHeight:1.8,whiteSpace:"pre-line"}}>{result.body}</div>
               </div>
 
               {/* CTA + Meta row */}
-              <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16,marginBottom:8}}>
+              <div className="ce-meta-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16,marginBottom:8}}>
                 <div className="card-hover" style={{background:"#fff",border:`1px solid ${S.border}`,borderRadius:12,overflow:"hidden",boxShadow:"0 1px 4px rgba(0,0,0,0.05)"}}>
                   <div style={{padding:"12px 24px",borderBottom:`1px solid ${S.border}`,background:S.surface,display:"flex",alignItems:"center",justifyContent:"space-between"}}>
                     <span style={{fontSize:10,fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",color:S.muted}}>🎯 CTA</span>
-                    <button onClick={() => copy("cta", result.cta)} style={{
+                    <button className="copy-btn" onClick={() => copy("cta", result.cta)} style={{
                       background:copied["cta"] ? S.greenDim : S.cyanDim,
                       border:`1px solid ${copied["cta"] ? "rgba(5,150,105,0.3)" : S.cyanBorder}`,
                       borderRadius:4, padding:"3px 10px", fontSize:10, fontWeight:700,
@@ -2318,7 +2337,7 @@ function Hero() {
 
         <div className="fade-in" style={{display:"inline-flex",alignItems:"center",gap:8,background:S.cyanDim,border:`1px solid ${S.cyanBorder}`,borderRadius:100,padding:"6px 18px",fontSize:11,fontWeight:700,color:S.cyan,letterSpacing:"0.1em",textTransform:"uppercase",marginBottom:20}}>
           <span style={{width:6,height:6,borderRadius:"50%",background:S.cyan,display:"inline-block"}} />
-          GTM Campaign Engine · Built with Claude AI
+          <span className="hero-pill-text">GTM Campaign Engine · Built with Claude AI</span>
         </div>
 
         <h1 className="fade-in-1" style={{fontSize:"clamp(28px,5vw,58px)",fontWeight:900,letterSpacing:"-0.03em",lineHeight:1.08,marginBottom:18,color:S.text}}>
@@ -2327,7 +2346,7 @@ function Hero() {
         </h1>
 
         <p className="fade-in-2" style={{fontSize:"clamp(14px,1.8vw,17px)",color:S.muted,maxWidth:680,margin:"0 auto 16px",lineHeight:1.75}}>
-          I'm Alex Maring, a B2B demand gen marketer. This GTM Campaign Engine demonstrates how I design AI-assisted systems that generate multi-channel campaign assets at scale: LinkedIn ads, cold email sequences, landing page briefs, and platform-native content — personalized by vertical, buyer persona, and campaign trigger.
+          I'm Alex Maring, a B2B demand gen marketer. This GTM Campaign Engine demonstrates how I design AI-assisted systems that generate multi-channel campaign assets at scale: LinkedIn ads, cold email openers, landing page headlines, and platform-native content — personalized by vertical, buyer persona, and campaign trigger.
         </p>
 
         <p className="fade-in-2" style={{fontSize:"clamp(13px,1.5vw,15px)",color:S.muted,maxWidth:560,margin:"0 auto 32px",lineHeight:1.7}}>
@@ -2370,16 +2389,16 @@ function Hero() {
               <div style={{fontSize:10,fontWeight:700,letterSpacing:"0.12em",textTransform:"uppercase",color:S.cyan,marginBottom:10}}>ABOUT THIS ENGINE</div>
               <div style={{fontSize:15,fontWeight:700,color:S.text,marginBottom:10,lineHeight:1.4}}>A working template for AI-accelerated GTM — built to show how I think about using AI to speed up content generation at scale.</div>
               <div style={{fontSize:13,color:S.muted,lineHeight:1.75,marginBottom:16}}>
-                This engine is a working demonstration of AI-native GTM thinking. Select a target vertical, buyer persona, and campaign trigger to instantly generate a full campaign brief: LinkedIn ad copy, cold email sequences, landing page headlines, and CTAs — the kind of multi-channel asset package that typically takes a team hours to produce per segment.
+                This engine is a working demonstration of AI-native GTM thinking. Select a target vertical, buyer persona, and campaign trigger to instantly generate a full campaign brief: LinkedIn ad copy, a cold email subject and opener, landing page headlines, and CTAs — the kind of multi-channel asset package that typically takes a team hours to produce per segment.
               </div>
               <div style={{fontSize:13,color:S.muted,lineHeight:1.75}}>
-                The Content Engine layer goes further — paste source content (a transcript, article, or talking points) and it auto-configures topic, persona, vertical, and goal, then generates a platform-native draft for LinkedIn, X, TikTok, YouTube, or a newsletter — one platform at a time, each following that platform's format rules.
+                The Content Engine layer goes further — pick a topic, goal, vertical, and persona, and it generates a platform-native draft for LinkedIn, X, TikTok, YouTube, or a newsletter, each following that platform's format rules.
               </div>
             </div>
             {/* Right: Stats */}
             <div style={{flex:"1 1 300px",minWidth:260}}>
               <div style={{fontSize:10,fontWeight:700,letterSpacing:"0.12em",textTransform:"uppercase",color:S.cyan,marginBottom:10}}>REAL RESULTS — ALEX MARING</div>
-              <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(140px,1fr))",gap:12}}>
+              <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:10}}>
                 {stats.map((s,i)=>(
                   <div key={i} style={{background:S.bg,border:`1px solid ${S.border}`,borderRadius:10,padding:"14px 16px"}}>
                     <div style={{fontSize:22,fontWeight:900,color:S.cyan,letterSpacing:"-0.02em",lineHeight:1}}>{s.value}</div>
@@ -2400,9 +2419,9 @@ function Hero() {
 function HowItsBuiltSection() {
   const steps = [
     { n:"1", title:"Strategy first, by hand", body:"I defined the fictional brand, 5 target verticals, 4–5 buyer personas, campaign triggers, and the competitive positioning before any copy existed. AI drafts faster; it doesn't decide who you're selling to." },
-    { n:"2", title:"Claude drafts, I edit", body:"Claude drafted copy variants against structured briefs (vertical × persona × trigger, plus platform rules). I edited every hand-written variant for voice, claims, and format — 10 campaign briefs and 17 platform-native posts." },
+    { n:"2", title:"Claude drafts, I edit", body:"Claude drafted copy variants against structured briefs (vertical × persona × trigger, plus platform rules). I edited every hand-written variant for voice, claims, and format — 10 campaign briefs and 17 platform-native posts. Everything else is composed from rules, and the Content Engine labels when a post was written for a different goal." },
     { n:"3", title:"Copy stored as structured data", body:"Every variant lives as a keyed object (\"Vertical|Persona|Trigger\"). A rules-based composer fills the remaining combinations from vertical, pain, and proof fragments — so all 100 Studio combinations return a usable brief." },
-    { n:"4", title:"Live data where it's free", body:"Market Intel pulls live Hacker News stories filtered for B2B/AI relevance and the latest newsletter issues from six GTM and AI voices via RSS. Both refresh every 15 minutes, with curated fallbacks so the page never breaks when a feed is down." },
+    { n:"4", title:"Live data where it's free", body:"Market Intel pulls live AI and GTM stories from TechCrunch, MarTech, The Verge, and Hacker News, plus each of six newsletter writers' own latest issue, via public feeds. Both refresh every 15 minutes, with curated fallbacks so the page never breaks when a feed is down." },
     { n:"5", title:"Built and iterated with Claude Code", body:"A single-file React app on Netlify, maintained with Claude Code. A CLAUDE.md file acts as project memory: brand tokens, data conventions, and how to add briefs or sections." },
   ];
   const next = [
@@ -2503,7 +2522,7 @@ function App() {
           <img src="./logo.png" alt="Crooked Foot AI" style={{width:28,height:28,borderRadius:6,objectFit:"cover"}} />
           <span style={{fontSize:11,color:S.muted}}>Built by <a href="https://www.linkedin.com/in/alex-maring-56b08759/" target="_blank" rel="noopener" style={{color:S.cyan,textDecoration:"none",fontWeight:700}}>Alex Maring</a> · B2B Demand Gen &amp; AI Marketing Portfolio · December 2026</span>
         </div>
-        <div style={{display:"flex",gap:16,alignItems:"center"}}>
+        <div className="footer-links" style={{display:"flex",gap:16,alignItems:"center"}}>
           <a href="mailto:ajmaring77@gmail.com" style={{fontSize:11,color:S.cyan,textDecoration:"none",fontWeight:600}}>ajmaring77@gmail.com</a>
           <span style={{fontSize:10,fontWeight:600,color:S.muted,background:S.elevated,border:`1px solid ${S.border}`,padding:"4px 10px",borderRadius:100}}>BUILT WITH CLAUDE AI</span>
         </div>
