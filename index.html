@@ -3,21 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Crooked Foot AI — GTM Campaign Engine · Alex Maring</title>
+<title>Alex Maring · AI-Native GTM Campaign Engine</title>
+<meta name="description" content="Interactive portfolio by Alex Maring, B2B demand gen marketer: AI-assisted campaign briefs, a 2026 revenue AI competitive grid, live market intel, and platform-native content.">
 <link rel="icon" type="image/png" href="./logo.png">
 <!-- Open Graph / Social Preview -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gtm-campaign-engine.netlify.app/">
-<meta property="og:title" content="Crooked Foot AI — GTM Campaign Engine">
-<meta property="og:description" content="AI-native revenue intelligence for enterprise B2B teams. 94% forecast accuracy, 14-signal pipeline scoring, zero black box.">
-<meta property="og:image" content="https://gtm-campaign-engine.netlify.app/linkedin-featured.png">
+<meta property="og:title" content="Alex Maring · AI-Native GTM Campaign Engine">
+<meta property="og:description" content="Interactive portfolio by Alex Maring, B2B demand gen marketer: AI-assisted campaign briefs, a 2026 revenue AI competitive grid, live market intel, and platform-native content.">
+<meta property="og:image" content="https://gtm-campaign-engine.netlify.app/og-alex-maring.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="628">
 <!-- Twitter / X Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Crooked Foot AI — GTM Campaign Engine">
-<meta name="twitter:description" content="AI-native revenue intelligence for enterprise B2B teams. 94% forecast accuracy, 14-signal pipeline scoring, zero black box.">
-<meta name="twitter:image" content="https://gtm-campaign-engine.netlify.app/linkedin-featured.png">
+<meta name="twitter:title" content="Alex Maring · AI-Native GTM Campaign Engine">
+<meta name="twitter:description" content="Interactive portfolio by Alex Maring, B2B demand gen marketer: AI-assisted campaign briefs, a 2026 revenue AI competitive grid, live market intel, and platform-native content.">
+<meta name="twitter:image" content="https://gtm-campaign-engine.netlify.app/og-alex-maring.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -25,6 +28,7 @@
   body { background: #FFFFFF; color: #0A0A1A; font-family: 'Inter', sans-serif; min-height: 100vh; }
   button { font-family: 'Inter', sans-serif; cursor: pointer; }
   button:focus { outline: none; }
+  button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 2px solid #0077A3; outline-offset: 2px; }
   ::-webkit-scrollbar { width: 4px; height: 4px; }
   ::-webkit-scrollbar-track { background: #F7F7F8; }
   ::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 2px; }
@@ -63,6 +67,13 @@
   /* ── Platform strip hint ── */
   .platform-hint { display: flex; align-items: center; }
 
+  /* ── Nav collapses earlier: 5 links + logo need ~1100px ── */
+  @media (max-width: 1100px) {
+    .nav-links { display: none !important; }
+    .nav-hamburger { display: flex !important; }
+  }
+  .nav-links button { white-space: nowrap; }
+
   /* ── Mobile responsive breakpoint ── */
   @media (max-width: 768px) {
     /* Nav */
@@ -80,6 +91,7 @@
     #channel-pulse > div { padding: 0 !important; }
     #gtm-blueprint { padding: 40px 16px !important; }
     #marketing-assets { padding: 40px 16px !important; }
+    #how-its-built { padding: 40px 16px !important; }
     #marketing-assets > div { padding: 0 !important; }
     #content-engine > div:first-child { padding: 40px 16px 0 !important; }
     #campaign-studio > div:first-child { padding-left: 16px !important; padding-right: 16px !important; }
@@ -134,118 +146,141 @@ const S = {
   cyanHover:   "#007AA3",
   cyanDeep:    "#005C7A",
   text:        "#0A0A1A",
-  muted:       "#6B7280",
-  light:       "#9CA3AF",
-  green:       "#059669",
+  muted:       "#4B5563",
+  light:       "#6B7280",
+  green:       "#047857",
   greenDim:    "rgba(5,150,105,0.08)",
-  amber:       "#D97706",
+  amber:       "#B45309",
   amberDim:    "rgba(217,119,6,0.08)",
   red:         "#DC2626",
   redDim:      "rgba(220,38,38,0.08)",
 };
 
-/* ── Campaign Copy Data — Crooked Foot AI: Revenue Intelligence Platform ── */
+/* ── Campaign Copy Data — Crooked Foot AI: Revenue Intelligence Platform ──
+   All customer references are fictional or descriptive. Never name real companies as customers. */
 const COPY = {
-  "SaaS / Technology|VP of Sales|Gong Replacement": {
-    linkedInHeadline: "Your reps are flying blind. Gong tells you what happened — not what to do next.",
-    linkedInBody: "Salesforce, HubSpot, and Notion already trust Crooked Foot AI to predict deal outcomes before QBR prep begins. Predictive revenue intelligence. No black box. Full pipeline transparency from first touch to closed-won.",
-    proof: "Used by: Salesforce · HubSpot · Notion",
-    cta: "See the Revenue Intelligence Demo →",
-    emailSubject: "Why your top reps are losing deals Gong flagged as 'on track'",
-    emailOpener: "Hi [First Name], conversation intelligence tells you what was said — revenue intelligence tells you what will happen. [Company]'s pipeline deserves the upgrade.",
-    landingHeadline: "Revenue intelligence that predicts deals, not just records them.",
-    landingSub: "How Salesforce, HubSpot, and Notion replaced reactive call recording with predictive deal intelligence using Crooked Foot AI.",
+  "SaaS / Technology|VP of Sales|AI Trust Gap": {
+    linkedInHeadline: "Your reps ignore the AI deal score. Here's why — and it's not stubbornness.",
+    linkedInBody: "Every revenue platform now ships agents. Few can show their work. Crooked Foot AI shows the exact signals behind every deal score — email velocity, stakeholder coverage, competitor mentions — so reps act on it instead of arguing with it.",
+    proof: "Illustrative proof: Series C sales-tech · PLG analytics SaaS · 900-seat collaboration platform",
+    cta: "See an Explainable Deal Score →",
+    emailSubject: "Why [Company]'s reps don't trust the AI deal score",
+    emailOpener: "Hi [First Name], an AI score nobody can explain is just another number reps work around. Crooked Foot AI shows the signals behind every score, so your team acts on it in the pipeline call.",
+    landingHeadline: "Revenue AI your reps will actually believe.",
+    landingSub: "Explainable deal scores and forecasts — every number traces back to the signals that produced it.",
     landingCta: "Request a Demo →",
   },
   "SaaS / Technology|CRO / Chief Revenue Officer|Forecast Accuracy": {
-    linkedInHeadline: "Your Q2 forecast is wrong. Here's how to know by April 15th.",
-    linkedInBody: "Most CROs discover their forecast is off when it's too late to recover. Crooked Foot AI's multi-signal pipeline model gives revenue leaders a 94% forecast accuracy window — 45 days before quarter close. Salesforce, Notion, and Intercom run on it.",
-    proof: "Used by: Salesforce · Intercom · Notion",
+    linkedInHeadline: "Your next forecast call is already wrong. Here's how to know 45 days early.",
+    linkedInBody: "Most CROs find out the forecast is off when it's too late to recover. Crooked Foot AI's multi-signal model gives revenue leaders a 94% accuracy window 45 days before quarter close — and shows the board exactly why.",
+    proof: "Illustrative proof: Series B–D SaaS revenue teams",
     cta: "Run Your Forecast Audit →",
-    emailSubject: "A 94% accurate forecast model. Here's what [Company] would need to get there.",
-    emailOpener: "Hi [First Name], most revenue forecasts rely on rep-submitted CRM data — which is why they're wrong 60% of the time. Crooked Foot AI builds the forecast from deal signals, not rep opinions.",
+    emailSubject: "A 94% accurate forecast. Here's what [Company] would need to get there.",
+    emailOpener: "Hi [First Name], forecasts built on rep-submitted CRM data miss for a predictable reason. Crooked Foot AI builds the forecast from deal signals, not rep opinions — and explains every call.",
     landingHeadline: "94% forecast accuracy — 45 days before quarter close.",
-    landingSub: "How enterprise revenue leaders at Salesforce, Intercom, and Notion are replacing gut-check forecasting with AI-powered deal signal intelligence.",
+    landingSub: "How SaaS revenue leaders replace gut-check forecasting with explainable, signal-based forecasts.",
     landingCta: "Run Your Free Forecast Audit →",
   },
   "Financial Services|VP of Sales|Pipeline Visibility": {
     linkedInHeadline: "Your pipeline review took 3 hours. It should take 8 minutes.",
-    linkedInBody: "BlackRock, Fidelity, and Morgan Stanley run pipeline reviews in under 10 minutes with Crooked Foot AI's pre-built deal intelligence layer. No spreadsheet pulling. No manual rep updates. Just signal, risk, and recommended action — before the meeting starts.",
-    proof: "Used by: BlackRock · Fidelity · Morgan Stanley",
+    linkedInBody: "Fintech and wealth-management sales teams run pipeline reviews in under 10 minutes with Crooked Foot AI's pre-built deal brief. No spreadsheet pulling. No manual rep updates. Signal, risk, and recommended action — before the meeting starts.",
+    proof: "Illustrative proof: regional banks · wealth managers · fintech lenders",
     cta: "See the Pipeline Intelligence Demo →",
-    emailSubject: "How BlackRock cut pipeline review prep from 3 hours to 8 minutes",
-    emailOpener: "Hi [First Name], every pipeline review at [Company] starts with someone pulling reports no one trusts. Crooked Foot AI changes that — pre-built deal intelligence delivered to your inbox before the call.",
+    emailSubject: "Cutting pipeline review prep from 3 hours to 8 minutes",
+    emailOpener: "Hi [First Name], every pipeline review at [Company] starts with someone pulling reports no one trusts. Crooked Foot AI delivers a deal brief to your inbox before the call.",
     landingHeadline: "Pipeline intelligence delivered before the meeting starts.",
-    landingSub: "How financial services revenue teams at BlackRock, Fidelity, and Morgan Stanley are running 8-minute pipeline reviews with AI-powered deal signals.",
+    landingSub: "How financial services revenue teams run 8-minute pipeline reviews with AI-powered deal signals.",
     landingCta: "Download the Pipeline Intelligence Guide →",
   },
   "Financial Services|CRO / Chief Revenue Officer|Forecast Accuracy": {
-    linkedInHeadline: "One bad quarter from a missed forecast is one too many for your board.",
-    linkedInBody: "In financial services, a missed revenue forecast doesn't just disappoint investors — it triggers board review and resets trust. BlackRock, Fidelity, and JPMorgan chose Crooked Foot AI because 94% forecast accuracy isn't a nice-to-have in regulated financial environments. It's table stakes.",
-    proof: "Used by: BlackRock · JPMorgan · Fidelity",
+    linkedInHeadline: "One missed forecast is one too many for a regulated board.",
+    linkedInBody: "In financial services, a missed revenue forecast doesn't just disappoint investors — it triggers board review and resets trust. Crooked Foot AI delivers 94% forecast accuracy with an audit trail for every number, because in regulated environments explainability is table stakes.",
+    proof: "Illustrative proof: regional banks · wealth managers · fintech lenders",
     cta: "Book a Revenue Intelligence Review →",
-    emailSubject: "The forecast accuracy gap your CFO is going to ask about.",
-    emailOpener: "Hi [First Name], financial services boards don't tolerate forecast surprises. [Company]'s revenue model deserves the same level of rigor your investment models get — and Crooked Foot AI builds it from deal signals, not CRM guesswork.",
-    landingHeadline: "Board-ready revenue forecasting for financial services.",
-    landingSub: "How BlackRock, Fidelity, and JPMorgan use AI-powered deal intelligence to deliver 94% forecast accuracy — every quarter.",
+    emailSubject: "The forecast accuracy gap your CFO is going to ask about",
+    emailOpener: "Hi [First Name], financial services boards don't tolerate forecast surprises. [Company]'s revenue model deserves the rigor your risk models get — built from deal signals, with every assumption on the record.",
+    landingHeadline: "Board-ready, auditable revenue forecasting for financial services.",
+    landingSub: "How financial services revenue leaders deliver 94% forecast accuracy — with an audit trail for every number.",
     landingCta: "Download the Financial Services Revenue Guide →",
   },
-  "Healthcare|RevOps Director|Pipeline Visibility": {
+  "Healthcare & Life Sciences|RevOps Director|Pipeline Visibility": {
     linkedInHeadline: "Healthcare deals take 9 months. You need to know at month 3 which ones won't close.",
-    linkedInBody: "Providence Health, Anthem, and UnitedHealth use Crooked Foot AI's long-cycle deal intelligence to surface at-risk opportunities before they stall. Multi-signal health scoring. Stakeholder map tracking. Automatic re-engagement trigger logic.",
-    proof: "Used by: Providence Health · Anthem · UnitedHealth",
+    linkedInBody: "Health IT and medtech revenue teams use Crooked Foot AI's long-cycle deal intelligence to surface at-risk opportunities before they stall. Multi-signal health scoring. Stakeholder map tracking across clinical, IT, and procurement. Automatic re-engagement triggers.",
+    proof: "Illustrative proof: health IT · medtech · digital health revenue teams",
     cta: "See Long-Cycle Deal Intelligence →",
-    emailSubject: "Which of [Company]'s open healthcare deals will stall in Q3?",
-    emailOpener: "Hi [First Name], in healthcare sales, a stalled deal costs 9 months of enterprise resource. Crooked Foot AI surfaces the signal at month 3 — not month 8.",
+    emailSubject: "Which of [Company]'s open healthcare deals will stall next quarter?",
+    emailOpener: "Hi [First Name], in healthcare sales a stalled deal costs 9 months of enterprise resource. Crooked Foot AI surfaces the signal at month 3 — not month 8.",
     landingHeadline: "Long-cycle deal intelligence for healthcare enterprise sales.",
-    landingSub: "How Providence Health, Anthem, and UnitedHealth reduced pipeline churn by 40% with AI-powered deal health monitoring.",
+    landingSub: "How health IT revenue teams reduce pipeline churn with AI-powered deal health monitoring.",
     landingCta: "Download the Healthcare Sales Intelligence Guide →",
   },
-  "Manufacturing|VP of Sales|Sales Velocity": {
-    linkedInHeadline: "Your deals move slower than your competitors'. Here's the data.",
-    linkedInBody: "Caterpillar, Honeywell, and Emerson use Crooked Foot AI to identify exactly where deals stall in the manufacturing sales cycle. Average deal velocity improvement: 28% in the first 90 days. Pipeline gap from approval to close — identified and fixed.",
-    proof: "Used by: Caterpillar · Honeywell · Emerson",
+  "Manufacturing & Industrial|VP of Sales|Sales Velocity": {
+    linkedInHeadline: "Your deals stall in the same place every quarter. Here's the data.",
+    linkedInBody: "Industrial OEM and distribution sales teams use Crooked Foot AI to find exactly where deals stall in long manufacturing cycles. Average deal velocity improvement: 28% in the first 90 days.",
+    proof: "Illustrative proof: industrial OEMs · distributors · equipment manufacturers",
     cta: "Run a Sales Velocity Audit →",
-    emailSubject: "Where [Company]'s deals are stalling — and the signal to fix it.",
-    emailOpener: "Hi [First Name], Caterpillar identified 3 systematic deal stall points in their enterprise cycle using Crooked Foot AI. Within 90 days, deal velocity improved 28%. I can show [Company] the same analysis in 30 minutes.",
+    emailSubject: "Where [Company]'s deals are stalling — and the signal to fix it",
+    emailOpener: "Hi [First Name], most industrial sales cycles have 2–3 systematic stall points nobody has mapped. Crooked Foot AI finds them in 30 days — I can show [Company] the same analysis in 30 minutes.",
     landingHeadline: "28% faster deal velocity in 90 days — the manufacturing sales intelligence playbook.",
-    landingSub: "How Caterpillar, Honeywell, and Emerson use AI-powered deal signal analysis to eliminate systematic stall points in complex enterprise sales cycles.",
+    landingSub: "How industrial revenue teams use deal-signal analysis to remove systematic stall points from complex sales cycles.",
     landingCta: "Run Your Free Sales Velocity Audit →",
   },
   "Professional Services|RevOps Director|Competitive Loss Rate": {
-    linkedInHeadline: "You lose 34% of deals to the same competitor. You just don't know it yet.",
-    linkedInBody: "McKinsey Digital, Accenture, and Deloitte use Crooked Foot AI's competitive loss intelligence to identify systematic loss patterns before they become a category problem. Win/loss signal analysis. Competitor battlecard refresh triggers. Re-entry opportunity detection.",
-    proof: "Used by: McKinsey Digital · Accenture · Deloitte",
+    linkedInHeadline: "You lose a third of your deals to the same competitor. You just don't know it yet.",
+    linkedInBody: "Consulting and managed-services firms use Crooked Foot AI's competitive loss intelligence to spot loss patterns before they become a category problem. Win/loss signal analysis. Battlecard refresh triggers. Re-entry opportunity detection.",
+    proof: "Illustrative proof: consulting · managed services · advisory firms",
     cta: "Run a Competitive Loss Analysis →",
-    emailSubject: "Which competitor is taking 34% of [Company]'s deals?",
-    emailOpener: "Hi [First Name], most competitive loss analysis is done post-mortem — after the deal is gone. Crooked Foot AI surfaces competitive loss patterns in real time, so your team can course-correct before the decision is made.",
+    emailSubject: "Which competitor is taking [Company]'s deals?",
+    emailOpener: "Hi [First Name], most competitive loss analysis happens after the deal is gone. Crooked Foot AI surfaces loss patterns in real time, so your team can course-correct before the decision.",
     landingHeadline: "Competitive loss intelligence for professional services revenue teams.",
-    landingSub: "How McKinsey Digital, Accenture, and Deloitte use AI-powered loss signal analysis to cut competitive loss rates by 31% in 6 months.",
+    landingSub: "How professional services firms use loss-signal analysis to cut competitive loss rates within two quarters.",
     landingCta: "Run Your Free Competitive Loss Analysis →",
   },
-  "Professional Services|CRO / Chief Revenue Officer|Gong Replacement": {
-    linkedInHeadline: "Gong records the conversation. Crooked Foot predicts the outcome.",
-    linkedInBody: "For professional services firms where a single deal represents $500K–$5M in revenue, knowing what was said isn't enough. McKinsey Digital, BCG, and EY chose Crooked Foot AI because predictive deal intelligence — not call recordings — is what moves revenue.",
-    proof: "Used by: McKinsey Digital · BCG · EY",
+  "Professional Services|CRO / Chief Revenue Officer|AI Trust Gap": {
+    linkedInHeadline: "Agents can draft the follow-up. They can't tell you why a $5M deal is slipping.",
+    linkedInBody: "When a single engagement is worth $500K–$5M, a black-box risk score isn't enough to act on. Crooked Foot AI shows partners exactly which signals moved — sponsor silence, procurement delay, competitor mention — so the call to intervene is defensible.",
+    proof: "Illustrative proof: consulting · managed services · advisory firms",
     cta: "See the Professional Services Demo →",
-    emailSubject: "The difference between conversation intelligence and revenue intelligence — for $5M deals.",
-    emailOpener: "Hi [First Name], at [Company]'s deal size, replaying call recordings isn't the analysis you need. Crooked Foot AI tells your revenue team which $5M deals will close and why — before the final stakeholder meeting.",
-    landingHeadline: "Revenue intelligence for high-value professional services deals.",
-    landingSub: "Why McKinsey Digital, BCG, and EY use predictive deal scoring instead of conversation intelligence for their most complex enterprise opportunities.",
+    emailSubject: "Explainable deal risk — for $5M engagements",
+    emailOpener: "Hi [First Name], at [Company]'s deal size, a risk score you can't explain won't change a partner's mind. Crooked Foot AI shows the signals behind every flag before the final stakeholder meeting.",
+    landingHeadline: "Explainable revenue AI for high-value professional services deals.",
+    landingSub: "Why professional services leaders choose deal intelligence they can defend in the partner meeting.",
+    landingCta: "Request a Demo →",
+  },
+  "SaaS / Technology|VP of Marketing|Pipeline Visibility": {
+    linkedInHeadline: "Marketing sourced the pipeline. Can you see which of it will actually close?",
+    linkedInBody: "Most marketing teams stop seeing their pipeline at the MQL hand-off. Crooked Foot AI scores every marketing-sourced deal on live buying signals, so you can show which programs create revenue — not just meetings.",
+    proof: "Illustrative proof: Series B–D SaaS marketing teams",
+    cta: "See Pipeline-Weighted Attribution →",
+    emailSubject: "Which of [Company]'s marketing-sourced deals will close?",
+    emailOpener: "Hi [First Name], marketing gets credit for pipeline and blame for misses — with no view of deal health in between. Crooked Foot AI gives your team the same deal signals sales sees.",
+    landingHeadline: "See which marketing-sourced pipeline will actually close.",
+    landingSub: "How SaaS marketing leaders tie programs to deal health and revenue — not just MQLs.",
+    landingCta: "Request a Demo →",
+  },
+  "Financial Services|VP of Marketing|AI Trust Gap": {
+    linkedInHeadline: "Your buyers are researching you in ChatGPT before they ever fill out a form.",
+    linkedInBody: "Fintech and banking buyers now shortlist vendors in AI search. Crooked Foot AI connects those early signals to deal health, so marketing can see which accounts are in-market and which messages build trust with compliance-minded buyers.",
+    proof: "Illustrative proof: regional banks · wealth managers · fintech lenders",
+    cta: "See In-Market Account Signals →",
+    emailSubject: "What AI search is telling [Company]'s buyers about you",
+    emailOpener: "Hi [First Name], financial services buyers now shortlist vendors before they talk to sales. Crooked Foot AI shows marketing which accounts are in-market and what's moving them.",
+    landingHeadline: "Trust-first demand gen for financial services marketers.",
+    landingSub: "Connect AI-search visibility and early buying signals to the deals that close.",
     landingCta: "Request a Demo →",
   },
 };
 
 const CUSTOMERS = {
-  "SaaS / Technology": "Salesforce, HubSpot, and Notion",
-  "Financial Services": "BlackRock, Fidelity, and JPMorgan",
-  "Healthcare": "Providence Health, Anthem, and UnitedHealth",
-  "Manufacturing": "Caterpillar, Honeywell, and Emerson",
-  "Professional Services": "McKinsey Digital, Accenture, and Deloitte",
+  "SaaS / Technology": "Revenue teams at Series B–D SaaS companies",
+  "Financial Services": "Revenue teams at regional banks, wealth managers, and fintech lenders",
+  "Healthcare & Life Sciences": "Health IT and medtech revenue teams",
+  "Manufacturing & Industrial": "Industrial OEM and distribution sales teams",
+  "Professional Services": "Consulting and managed-services firms",
 };
 
 const PAINS = {
-  "Gong Replacement": "reactive conversation recording vs. predictive intelligence",
+  "AI Trust Gap": "black-box AI that reps and boards won't act on",
   "Forecast Accuracy": "forecast miss risk",
   "Pipeline Visibility": "pipeline opacity and manual review burden",
   "Sales Velocity": "deal cycle drag and systematic stall points",
@@ -253,52 +288,53 @@ const PAINS = {
 };
 
 const PROOF_MAP = {
-  "SaaS / Technology": "Salesforce · HubSpot · Notion",
-  "Financial Services": "BlackRock · Fidelity · JPMorgan",
-  "Healthcare": "Providence Health · Anthem · UnitedHealth",
-  "Manufacturing": "Caterpillar · Honeywell · Emerson",
-  "Professional Services": "McKinsey Digital · Accenture · Deloitte",
+  "SaaS / Technology": "Series B–D SaaS revenue teams",
+  "Financial Services": "regional banks · wealth managers · fintech lenders",
+  "Healthcare & Life Sciences": "health IT · medtech · digital health",
+  "Manufacturing & Industrial": "industrial OEMs · distributors",
+  "Professional Services": "consulting · managed services · advisory",
 };
 
 function fallback(v, p, t) {
-  const c = CUSTOMERS[v] || "Global 2000 enterprises";
+  const c = CUSTOMERS[v] || "Enterprise B2B revenue teams";
   const pain = PAINS[t] || "revenue intelligence challenges";
-  const proof = PROOF_MAP[v] || "Global 2000 enterprises";
-  const isGong = t === "Gong Replacement";
+  const proof = PROOF_MAP[v] || "enterprise B2B revenue teams";
+  const vl = v.toLowerCase();
+  const isTrust = t === "AI Trust Gap";
   const isForecast = t === "Forecast Accuracy";
   const isVelocity = t === "Sales Velocity";
-  let headline, body, emailSub, emailOpen, landH, landS, cta;
-  if (isGong) {
-    headline = `Conversation intelligence records what happened. Revenue intelligence predicts what happens next.`;
-    body = `${c} replaced Gong with Crooked Foot AI for one reason: recording deals isn't the same as predicting them. Business-logic-first deal scoring with zero black box. Full pipeline transparency.`;
-    emailSub = `The conversation intelligence gap your CRO is starting to notice`;
-    emailOpen = `Hi [First Name], Gong tells you what your reps said. Crooked Foot AI tells you which deals [Company] will close — and which ones are already lost. Worth 20 minutes?`;
-    cta = "See the Revenue Intelligence Demo →";
+  let headline, body, emailSub, emailOpen, cta;
+  if (isTrust) {
+    headline = `Every platform has AI agents now. Can yours show its work?`;
+    body = `${c} use Crooked Foot AI because a score nobody can explain doesn't change behavior. Every deal score and forecast traces back to the signals behind it. Zero black box.`;
+    emailSub = `The AI trust gap in ${vl} pipeline reviews`;
+    emailOpen = `Hi [First Name], most revenue AI tells [Company] what to do without saying why. Crooked Foot AI shows the signals behind every recommendation. Worth 20 minutes?`;
+    cta = "See an Explainable Deal Score →";
   } else if (isForecast) {
     headline = `94% forecast accuracy — 45 days before quarter close. No spreadsheets.`;
-    body = `${c} use Crooked Foot AI's multi-signal pipeline model to eliminate forecast surprises. Deal signal intelligence, stakeholder momentum tracking, and AI-powered risk flags — delivered before your board meeting.`;
-    emailSub = `The forecast accuracy problem ${v.toLowerCase()} revenue leaders aren't talking about`;
-    emailOpen = `Hi [First Name], most ${v.toLowerCase()} forecasts are built on rep-submitted CRM data — which is why they're wrong 60% of the time. [Company]'s revenue model deserves better.`;
+    body = `${c} use Crooked Foot AI's multi-signal model to eliminate forecast surprises. Deal signals, stakeholder momentum, and explainable risk flags — delivered before the board meeting.`;
+    emailSub = `The forecast accuracy problem ${vl} revenue leaders aren't talking about`;
+    emailOpen = `Hi [First Name], most ${vl} forecasts are built on rep-submitted CRM data, and that's why they miss. [Company]'s revenue model deserves better.`;
     cta = "Run Your Forecast Audit →";
   } else if (isVelocity) {
     headline = `Your deals are stalling in the same place. Here's the signal.`;
-    body = `${c} use Crooked Foot AI to identify systematic deal stall patterns and fix them — before they become a quota problem. Average velocity improvement: 28% in 90 days.`;
-    emailSub = `Where ${v.toLowerCase()} deals stall — and how to fix it`;
-    emailOpen = `Hi [First Name], every ${v.toLowerCase()} revenue team has 2–3 systematic deal stall points they don't know exist. Crooked Foot AI surfaces them in the first 30 days.`;
+    body = `${c} use Crooked Foot AI to find systematic deal stall patterns and fix them before they become a quota problem. Average velocity improvement: 28% in 90 days.`;
+    emailSub = `Where ${vl} deals stall — and how to fix it`;
+    emailOpen = `Hi [First Name], most ${vl} revenue teams have 2–3 systematic stall points they haven't mapped. Crooked Foot AI surfaces them in the first 30 days.`;
     cta = "Run a Sales Velocity Audit →";
   } else {
-    headline = `Is your ${v.toLowerCase()} revenue intelligence built on signals or guesswork?`;
-    body = `${c} chose Crooked Foot AI because ${pain} is the number one reason enterprise revenue teams miss quota. Predictive deal intelligence. No black box. Full pipeline transparency.`;
-    emailSub = `The ${pain} challenge facing ${v.toLowerCase()} revenue leaders in 2026`;
-    emailOpen = `Hi [First Name], ${v.toLowerCase()} revenue teams navigating ${pain} are asking the same question: can we trust what our pipeline is telling us? Crooked Foot AI was built to answer that with a hard yes.`;
+    headline = `Is your ${vl} revenue intelligence built on signals or guesswork?`;
+    body = `${c} use Crooked Foot AI to tackle ${pain}. Explainable deal intelligence. No black box. Full pipeline transparency.`;
+    emailSub = `The ${pain} challenge facing ${vl} revenue leaders`;
+    emailOpen = `Hi [First Name], ${vl} revenue teams dealing with ${pain} ask the same question: can we trust what the pipeline is telling us? Crooked Foot AI was built to answer that with evidence.`;
     cta = "Book a Demo →";
   }
   return {
     linkedInHeadline: headline, linkedInBody: body,
-    proof: `Used by: ${proof}`, cta,
+    proof: `Illustrative proof: ${proof}`, cta,
     emailSubject: emailSub, emailOpener: emailOpen,
-    landingHeadline: `Crooked Foot AI for ${v}: ${isForecast?"94% forecast accuracy, no spreadsheets":isGong?"predictive revenue intelligence, not call recording":"AI-powered deal intelligence for complex enterprise sales"}.`,
-    landingSub: `How ${v.toLowerCase()} revenue leaders are solving ${pain} with an AI revenue intelligence platform trusted by ${c}.`,
+    landingHeadline: `Crooked Foot AI for ${v}: ${isForecast?"94% forecast accuracy, no spreadsheets":isTrust?"revenue AI that shows its work":"explainable deal intelligence for complex enterprise sales"}.`,
+    landingSub: `How ${vl} revenue leaders are solving ${pain} with explainable, signal-based revenue intelligence.`,
     landingCta: cta,
   };
 }
@@ -361,7 +397,7 @@ function SelectorGroup({ label, options, value, onChange }) {
         {options.map(opt => {
           const active = value===opt;
           return (
-            <button key={opt} onClick={()=>onChange(opt)} style={{
+            <button key={opt} aria-pressed={value===opt} onClick={()=>onChange(opt)} style={{
               background: active ? S.cyanDim : "transparent",
               border:`1px solid ${active ? S.cyanBorder : S.border}`,
               borderRadius:8, padding:"9px 14px",
@@ -410,7 +446,7 @@ function SubTab({ tabs, active, onSelect }) {
     <div className="subtab-scroll-wrap">
       <div style={{display:"inline-flex",gap:4,background:S.surface,border:`1px solid ${S.border}`,borderRadius:8,padding:4,boxShadow:"0 1px 3px rgba(0,0,0,0.05)"}}>
         {tabs.map(t=>(
-          <button key={t} onClick={()=>onSelect(t)} style={{
+          <button key={t} aria-pressed={active===t} onClick={()=>onSelect(t)} style={{
             background: active===t?S.cyan:"transparent",
             color: active===t?"#09090F":S.muted,
             border:"none",borderRadius:6,padding:"8px 20px",
@@ -464,8 +500,8 @@ function ChannelPulseSection() {
   const hnRelevant = t => B2B_KW.some(k => new RegExp(k,"i").test(t));
   const hnTimeAgo = ts => { const m=Math.floor((Date.now()/1000-ts)/60); return m<60?m+"m ago":m<1440?Math.floor(m/60)+"h ago":Math.floor(m/1440)+"d ago"; };
 
-  const fetchHNSignals = () => {
-    setHnLoading(true); setHnError(false);
+  const fetchHNSignals = (silent=false) => {
+    if (!silent) { setHnLoading(true); setHnError(false); }
     const now = Math.floor(Date.now() / 1000);
     const cutoff24h = now - 86400; // stories posted within last 24 hours
     // Fetch top 60 stories for a bigger pool to filter from
@@ -486,11 +522,11 @@ function ChannelPulseSection() {
         setHnFetched(true);
         setHnFetchedAt(new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}));
       })
-      .catch(() => { setHnError(true); setHnLoading(false); });
+      .catch(() => { if (!silent) setHnError(true); setHnLoading(false); });
   };
 
-  const fetchLeaderPosts = () => {
-    setTlLoading(true);
+  const fetchLeaderPosts = (silent=false) => {
+    if (!silent) setTlLoading(true);
     // Note: rss2json's `count` param requires a paid key — omit it and pick the newest item ourselves
     const R2J = "https://api.rss2json.com/v1/api.json?rss_url=";
     Promise.allSettled(
@@ -533,7 +569,15 @@ function ChannelPulseSection() {
   };
 
   // Auto-fetch HN signals on mount
-  useEffect(() => { fetchHNSignals(); fetchLeaderPosts(); }, []);
+  // Fetch on load, then refresh quietly every 15 minutes while the page is open
+  const REFRESH_MS = 15 * 60 * 1000;
+  useEffect(() => {
+    fetchHNSignals(); fetchLeaderPosts();
+    const id = setInterval(() => { fetchHNSignals(true); fetchLeaderPosts(true); }, REFRESH_MS);
+    const onVisible = () => { if (document.visibilityState === "visible") { fetchHNSignals(true); fetchLeaderPosts(true); } };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => { clearInterval(id); document.removeEventListener("visibilitychange", onVisible); };
+  }, []);
 
   useEffect(() => {
     if (subTab === "CHANNEL MIX") {
@@ -542,62 +586,67 @@ function ChannelPulseSection() {
     }
   }, [subTab]);
 
+  // Illustrative scores — author's assessment from public product announcements, Dec 2026.
+  // Crooked Foot AI is fictional; it deliberately scores below leaders where a new entrant would.
   const competitors = [
-    { name:"CROOKED FOOT AI", scores:[10,10,9,10,8,8], highlight:true },
-    { name:"Gong", scores:[8,5,7,7,8,6], warning:false, badge:"⚠ Records, doesn't predict" },
-    { name:"Clari", scores:[7,8,8,7,6,6] },
-    { name:"Salesforce Einstein", scores:[6,7,9,5,7,5], badge:"⚠ Ecosystem lock-in risk" },
-    { name:"Chorus (ZoomInfo)", scores:[7,5,6,6,7,7] },
-    { name:"Outreach / Kaia", scores:[6,6,6,6,8,7] },
+    { name:"CROOKED FOOT AI", scores:[9,6,10,7,6,9], highlight:true, badge:"Fictional · newer entrant, smaller ecosystem" },
+    { name:"Gong", scores:[8,9,7,9,9,7], badge:"Gartner RAO Leader · Revenue Harness + custom agents" },
+    { name:"Clari + Salesloft", scores:[9,8,7,8,8,6], badge:"Merged Dec 2025 · forecasting + engagement" },
+    { name:"Salesforce Agentforce", scores:[7,9,6,9,8,5], badge:"Strongest inside the Salesforce stack" },
+    { name:"ZoomInfo (Chorus + GTM.AI)", scores:[6,7,6,9,8,7], badge:"Data-first · Chorus inside an all-in-one GTM platform" },
+    { name:"Outreach (Omni + Agent Studio)", scores:[7,8,6,7,8,7], badge:"Engagement-first · agentic Spring '26 release" },
+    { name:"HubSpot (Breeze)", scores:[6,7,6,7,7,9], badge:"Default for HubSpot-native teams" },
   ];
-  const cols = ["Predictive Accuracy","Deal Intelligence","Forecast Transparency","CRM Agnostic","Ease of Ramp","Pricing Clarity"];
+  const cols = ["Forecast Accuracy","Agentic Execution","Explainability","Context / Data Layer","Open Ecosystem (MCP/API)","Time to Value"];
   const scoreColor = s => s>=8?S.green:s>=5?S.amber:S.red;
 
   const channels = [
-    { name:"LinkedIn (Demand Gen + ABM)", pct:40, color:S.cyan },
-    { name:"Email / Sequence Outreach", pct:25, color:"#0090C0" },
-    { name:"Content / SEO (Revenue Intel)", pct:18, color:"#006080" },
-    { name:"Events & Webinars", pct:11, color:"#004050" },
-    { name:"Partner / Integration Co-Marketing", pct:6, color:"#002030" },
+    { name:"LinkedIn (Demand Gen + ABM)", pct:32, color:S.cyan },
+    { name:"Email / Sequence Outreach", pct:20, color:"#0090C0" },
+    { name:"AI Search / AEO (ChatGPT, Perplexity, AI Overviews)", pct:16, color:"#007599" },
+    { name:"Content / SEO (Revenue Intel)", pct:12, color:"#006080" },
+    { name:"Events & Webinars", pct:12, color:"#004050" },
+    { name:"Partner / Integration Co-Marketing", pct:8, color:"#002030" },
   ];
 
-  // Real practitioners in AI & B2B SaaS — each has an RSS feed + fallback post
+  // Newsletter & podcast voices in AI + B2B GTM — every entry has a working public RSS feed (verified Dec 2026).
+  // fallbackPost = latest issue at time of writing; the live feed replaces it whenever a newer item exists.
   const LEADERS = [
-    { name:"Kyle Coleman",   title:"Global VP, Marketing", company:"ClickUp", followers:"58K", signal:"green", signalText:"AI × Revenue",
-      tags:["AI Transformation","Marketing Ops","GTM"],
-      linkedInUrl:"https://www.linkedin.com/in/kyletcoleman/",
-      rssUrl:null,
-      fallbackPost:{ title:"From Mandate to Machine: How we built 230 AI workflows in 8 months", excerpt:"ClickUp's marketing org shipped 230 AI workflows across 13 teams in 8 months — a 20x jump in AI usage in six weeks and 675 hours a month saved on SEO alone. Start with a low-friction weekly mandate.", source:"ClickUp Blog", url:"https://clickup.com/blog/ai-transformation-playbook-marketing-team/", date:"Apr 2026", isoDate:"2026-04-16" },
+    { name:"Emily Kramer",   title:"Founder",              company:"MKT1", signal:"green", signalText:"B2B Marketing × AI",
+      tags:["B2B Marketing","AI Workflows","Startups"],
+      linkedInUrl:"https://www.linkedin.com/in/emilykramer/",
+      rssUrl:"https://newsletter.mkt1.co/feed",
+      fallbackPost:{ title:"New in the MKT1 MCP: Budget, forecast & creator brief skills", excerpt:"First edition of the MKT1 MCP Changelog — new budget, forecast, and creator-brief skills for marketers running MKT1 inside their AI tools.", source:"MKT1 Newsletter", url:"https://newsletter.mkt1.co/p/mkt1-mcp-changelog-december-2026", date:"Dec 2026", isoDate:"2026-12-02" },
     },
-    { name:"Dharmesh Shah",  title:"Co-Founder & CTO",  company:"HubSpot",    followers:"430K", signal:"green", signalText:"SaaS + AI Authority",
-      tags:["SaaS","AI","CRM","Inbound"],
-      linkedInUrl:"https://www.linkedin.com/in/dharmesh/",
-      rssUrl:null,
-      fallbackPost:{ title:"Why fortune favors the focused in the age of AI", excerpt:"AI made adding features almost free — for you. It didn't make complexity any cheaper for your customers to absorb. With the technical barrier gone, focus now has to be a deliberate choice.", source:"simple.ai", url:"https://simple.ai/p/why-fortune-favors-the-focused-in-the-age-of-ai", date:"Sep 2026", isoDate:"2026-09-02" },
+    { name:"Kyle Poyar",     title:"Founder",              company:"Growth Unhinged", signal:"green", signalText:"SaaS Growth Data",
+      tags:["PLG","Pricing","SaaS Benchmarks"],
+      linkedInUrl:"https://www.linkedin.com/in/kyle-poyar/",
+      rssUrl:"https://growthunhinged.com/feed",
+      fallbackPost:{ title:"The SaaSpocalypse, by the numbers", excerpt:"New 2026 SaaS growth benchmarks via ChartMogul data.", source:"Growth Unhinged", url:"https://www.growthunhinged.com/p/saas-growth-benchmarks-2026", date:"Dec 2026", isoDate:"2026-12-02" },
     },
-    { name:"Jason Lemkin",   title:"Founder",            company:"SaaStr",     followers:"74K", signal:"green", signalText:"B2B SaaS Authority",
-      tags:["SaaS","ARR Growth","B2B Community"],
+    { name:"Jason Lemkin",   title:"Founder",              company:"SaaStr", signal:"green", signalText:"B2B SaaS Authority",
+      tags:["SaaS","AI Agents","B2B Community"],
       linkedInUrl:"https://www.linkedin.com/in/jasonmlemkin/",
       rssUrl:"https://www.saastr.com/feed/",
       fallbackPost:{ title:"Being a system of record helps with retention. But alone, it won't equal growth", excerpt:"ServiceTitan just shut off Podium's integration for ~1,000 shared customers after a nine-year partnership. It's less a breakup than a case study in what owning the record can — and can't — do for you.", source:"SaaStr", url:"https://www.saastr.com/being-a-system-of-record-helps-with-retention-but-alone-it-wont-equal-growth/", date:"Sep 2026", isoDate:"2026-09-22" },
     },
-    { name:"Kipp Bodnar",    title:"CMO",                company:"HubSpot",    followers:"38K", signal:"amber", signalText:"B2B Marketing Voice",
-      tags:["Demand Gen","B2B Marketing","Content Strategy"],
+    { name:"Ethan Mollick",  title:"Professor",            company:"Wharton", signal:"green", signalText:"AI at Work",
+      tags:["AI Adoption","Agents","Org Design"],
+      linkedInUrl:"https://www.linkedin.com/in/emollick/",
+      rssUrl:"https://www.oneusefulthing.org/feed",
+      fallbackPost:{ title:"The Organizational AI Gap", excerpt:"Single-player AIs in a multiplayer world.", source:"One Useful Thing", url:"https://www.oneusefulthing.org/p/the-organizational-ai-gap", date:"Nov 2026", isoDate:"2026-11-30" },
+    },
+    { name:"Kipp Bodnar",    title:"CMO",                  company:"HubSpot", signal:"amber", signalText:"B2B Marketing Voice",
+      tags:["Demand Gen","AI Marketing","Content Strategy"],
       linkedInUrl:"https://www.linkedin.com/in/kippbodnar/",
       rssUrl:"https://feeds.megaphone.fm/marketingagainstthegrain",
       fallbackPost:{ title:"Give us 30 minutes & we'll rebuild your marketing", excerpt:"HubSpot lost 140 million visits in a year and still grew demand gen 20%. Kipp and Kieran break down why the old marketing rules no longer work — and the new playbooks that do.", source:"Marketing Against the Grain", url:"https://marketingagainstthegrain.com/", date:"Sep 2026", isoDate:"2026-09-22" },
     },
-    { name:"Adam Robinson",  title:"CEO",                company:"RB2B",       followers:"26K", signal:"amber", signalText:"Pipeline Growth",
-      tags:["B2B SaaS","Pipeline","Bootstrapping"],
-      linkedInUrl:"https://www.linkedin.com/in/retentionadam/",
-      rssUrl:null,
-      fallbackPost:{ title:"Something really bad just happened", excerpt:"Two weeks before a planned $10M acquisition, our entire codebase got deleted — and the backups weren't there to save us. What happened, and why boring ops safeguards are what protect the deal.", source:"The RB2B Newsletter", url:"https://newsletter.rb2b.com/p/something-really-bad-just-happened", date:"Sep 2026", isoDate:"2026-09-20" },
-    },
-    { name:"Becc Holland",   title:"Founder & CEO",      company:"Flip the Script", followers:"44K", signal:"amber", signalText:"Outbound & SDR",
-      tags:["Outbound Sales","Discovery","Cold Outreach"],
-      linkedInUrl:"https://www.linkedin.com/in/beccholland-flipthescript/",
-      rssUrl:null,
-      fallbackPost:{ title:"Let's boost your sales discovery game", excerpt:"Discovery starts before the call. Do the prep, uncover the problems buyers don't know they have yet, and earn trust with sharper questions — then use your KPIs as a differentiator.", source:"The Sales Hunter Podcast", url:"https://www.listennotes.com/podcasts/the-sales-hunter/lets-boost-your-sales-EZW-j1tNiF6/", date:"Aug 2026", isoDate:"2026-08-27" },
+    { name:"Dave Gerhardt",  title:"Founder & CEO",        company:"Exit Five", signal:"amber", signalText:"B2B Marketing Community",
+      tags:["B2B Marketing","Founder Brand","Community"],
+      linkedInUrl:"https://www.linkedin.com/in/davegerhardt/",
+      rssUrl:"https://www.exitfive.com/feed",
+      fallbackPost:{ title:"Why We're Retiring Drive and Hitting the Road in 2027", excerpt:"After three years of hosting Drive, Exit Five's annual event in Vermont, the team is pivoting its 2027 event strategy and taking the show on the road.", source:"Exit Five", url:"https://exitfive.com/driveupdate/", date:"Oct 2026", isoDate:"2026-10-28" },
     },
   ];
   const sigC = { green:S.green, amber:S.amber, red:S.red };
@@ -605,14 +654,14 @@ function ChannelPulseSection() {
   return (
     <div id="channel-pulse" style={{background:S.surface,padding:"72px 36px"}}>
       <div style={{maxWidth:1200,margin:"0 auto"}}>
-        <SectionHeader number="03" accent="CHANNEL PULSE" title="Market Intelligence Dashboard" sub="Live B2B and AI market signals via Hacker News API — no key required. Competitive positioning, channel allocation, and real practitioners in the AI & B2B SaaS space with live trending signals matched to their topic area." />
+        <SectionHeader number="03" accent="MARKET INTEL" title="Market Intelligence Dashboard" sub="Live B2B and AI market signals via Hacker News API — no key required. Competitive positioning, channel allocation, and real practitioners in the AI & B2B SaaS space with live trending signals matched to their topic area." />
 
         <SubTab tabs={["LIVE SIGNALS","COMPETITOR GRID","CHANNEL MIX","THOUGHT LEADERS"]} active={subTab} onSelect={setSubTab} />
 
         {subTab==="COMPETITOR GRID" && (
           <div style={{background:S.elevated,border:`1px solid ${S.border}`,borderRadius:12,overflow:"hidden",boxShadow:"0 1px 4px rgba(0,0,0,0.05)"}}>
             <div style={{padding:"16px 24px",borderBottom:`1px solid ${S.border}`,background:S.cyanDim,display:"flex",alignItems:"center",justifyContent:"space-between"}}>
-              <div style={{fontSize:14,fontWeight:700,color:S.text}}>Revenue Intelligence Platform Scoring Matrix</div>
+              <div style={{fontSize:14,fontWeight:700,color:S.text}}>Revenue Action Orchestration — Platform Scoring Matrix</div>
               <div style={{display:"flex",gap:16,fontSize:11,color:S.muted}}>
                 <span><span style={{color:S.green,fontWeight:700}}>■</span> 8–10 Strong</span>
                 <span><span style={{color:S.amber,fontWeight:700}}>■</span> 5–7 Moderate</span>
@@ -638,7 +687,7 @@ function ChannelPulseSection() {
                     }}>
                       <td style={{padding:"14px 20px",fontWeight:700,color:S.text}}>
                         {row.name}
-                        {row.badge && <span style={{display:"block",fontSize:10,fontWeight:600,color:S.amber,marginTop:3}}>{row.badge}</span>}
+                        {row.badge && <span style={{display:"block",fontSize:10,fontWeight:600,color:row.highlight?S.cyanDeep:S.muted,marginTop:3}}>{row.badge}</span>}
                       </td>
                       {row.scores.map((sc,i)=>(
                         <td key={i} style={{padding:"14px",textAlign:"center"}}>
@@ -650,12 +699,16 @@ function ChannelPulseSection() {
                 </tbody>
               </table>
             </div>
+            <div style={{padding:"12px 24px",borderTop:`1px solid ${S.border}`,fontSize:11,color:S.muted,lineHeight:1.6}}>
+              Illustrative scores · author's assessment based on public product announcements · Dec 2026. Crooked Foot AI is a fictional brand.
+              Where it wins: explainability and time to value. Where it doesn't: agent depth and ecosystem — the honest trade-off a new entrant would face.
+            </div>
           </div>
         )}
 
         {subTab==="CHANNEL MIX" && (
           <div ref={barRef} style={{width:"100%",background:S.elevated,border:`1px solid ${S.border}`,borderRadius:12,padding:32,boxShadow:"0 1px 4px rgba(0,0,0,0.05)"}}>
-            <div style={{fontSize:15,fontWeight:700,color:S.text,marginBottom:28}}>Recommended H2 2026 Channel Mix</div>
+            <div style={{fontSize:15,fontWeight:700,color:S.text,marginBottom:28}}>Recommended 2027 Channel Mix</div>
             <div style={{display:"flex",flexDirection:"column",gap:22,width:"100%"}}>
               {channels.map(ch=>(
                 <div key={ch.name} style={{width:"100%"}}>
@@ -679,12 +732,12 @@ function ChannelPulseSection() {
             {/* Header row — mirrors LIVE SIGNALS pattern */}
             <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:20,flexWrap:"wrap",gap:12}}>
               <div>
-                <div style={{fontSize:13,fontWeight:700,color:S.text,marginBottom:4}}>Top Voices in AI &amp; B2B SaaS</div>
-                <div style={{fontSize:11,color:S.muted}}>Latest posts pulled from each leader's blog or newsletter — refreshed live</div>
+                <div style={{fontSize:13,fontWeight:700,color:S.text,marginBottom:4}}>Newsletter Voices in AI &amp; B2B GTM</div>
+                <div style={{fontSize:11,color:S.muted}}>Latest issue from each leader's newsletter or podcast, pulled live via RSS · auto-refreshes every 15 min</div>
               </div>
               <div style={{display:"flex",alignItems:"center",gap:10}}>
                 {tlFetchedAt && <span style={{fontSize:10,color:S.muted}}>Updated {tlFetchedAt}</span>}
-                <button onClick={fetchLeaderPosts} disabled={tlLoading} style={{background:S.cyanDim,border:`1px solid ${S.cyanBorder}`,borderRadius:6,padding:"7px 16px",fontSize:11,fontWeight:700,color:S.cyan,cursor:tlLoading?"wait":"pointer"}}>
+                <button onClick={() => fetchLeaderPosts()} disabled={tlLoading} style={{background:S.cyanDim,border:`1px solid ${S.cyanBorder}`,borderRadius:6,padding:"7px 16px",fontSize:11,fontWeight:700,color:S.cyan,cursor:tlLoading?"wait":"pointer"}}>
                   {tlLoading ? "Fetching…" : "↺ Refresh Posts"}
                 </button>
               </div>
@@ -732,7 +785,6 @@ function ChannelPulseSection() {
                       </div>
 
                       {/* Followers + tags */}
-                      <div style={{fontSize:11,fontWeight:600,color:S.light,marginBottom:10}}>{l.followers} LinkedIn followers</div>
                       <div style={{display:"flex",gap:5,flexWrap:"wrap",marginBottom:14}}>
                         {l.tags.map(tag=>(
                           <span key={tag} style={{fontSize:9,fontWeight:600,background:S.cyanDim,border:`1px solid ${S.cyanBorder}`,color:S.cyan,padding:"2px 9px",borderRadius:100}}>{tag}</span>
@@ -755,7 +807,7 @@ function ChannelPulseSection() {
                             style={{display:"block",background:S.surface,border:`1px solid ${S.border}`,borderRadius:8,padding:"10px 12px",textDecoration:"none",transition:"border-color 0.15s"}}
                             onMouseOver={e=>e.currentTarget.style.borderColor=S.cyan}
                             onMouseOut={e=>e.currentTarget.style.borderColor=S.border}>
-                            <div style={{fontSize:12,fontWeight:600,color:S.text,lineHeight:1.45,marginBottom:6}}>{post.title}</div>
+                            <div style={{fontSize:12,fontWeight:600,color:S.text,lineHeight:1.45,marginBottom:6}}>{post.title.length>110 ? post.title.slice(0,107).trimEnd()+"…" : post.title}</div>
                             {post.excerpt && <div style={{fontSize:11,color:S.muted,lineHeight:1.55}}>{post.excerpt}</div>}
                           </a>
                         ) : (
@@ -778,11 +830,11 @@ function ChannelPulseSection() {
             <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:20,flexWrap:"wrap",gap:12}}>
               <div>
                 <div style={{fontSize:13,fontWeight:700,color:S.text,marginBottom:4}}>Live B2B &amp; AI Signals — Hacker News Top Stories</div>
-                <div style={{fontSize:11,color:S.muted}}>Top B2B, AI &amp; SaaS stories · updated live</div>
+                <div style={{fontSize:11,color:S.muted}}>Top B2B, AI &amp; SaaS stories from the last 24h · auto-refreshes every 15 min</div>
               </div>
               <div style={{display:"flex",alignItems:"center",gap:10}}>
                 {hnFetchedAt && <span style={{fontSize:10,color:S.muted}}>Updated {hnFetchedAt}</span>}
-                <button onClick={fetchHNSignals} disabled={hnLoading} style={{background:S.cyanDim,border:`1px solid ${S.cyanBorder}`,borderRadius:6,padding:"7px 16px",fontSize:11,fontWeight:700,color:S.cyan,cursor:hnLoading?"wait":"pointer"}}>
+                <button onClick={() => fetchHNSignals()} disabled={hnLoading} style={{background:S.cyanDim,border:`1px solid ${S.cyanBorder}`,borderRadius:6,padding:"7px 16px",fontSize:11,fontWeight:700,color:S.cyan,cursor:hnLoading?"wait":"pointer"}}>
                   {hnLoading ? "Fetching…" : "↺ Refresh"}
                 </button>
               </div>
@@ -799,7 +851,7 @@ function ChannelPulseSection() {
               <div style={{textAlign:"center",padding:"40px 20px",background:S.surface,borderRadius:10,border:`1px solid ${S.border}`}}>
                 <div style={{fontSize:13,fontWeight:700,color:S.red,marginBottom:8}}>Could not reach Hacker News API</div>
                 <div style={{fontSize:11,color:S.muted,marginBottom:16}}>Check your connection or try refreshing</div>
-                <button onClick={fetchHNSignals} style={{background:S.cyanDim,border:`1px solid ${S.cyanBorder}`,borderRadius:6,padding:"8px 18px",fontSize:11,fontWeight:700,color:S.cyan,cursor:"pointer"}}>Try Again</button>
+                <button onClick={() => fetchHNSignals()} style={{background:S.cyanDim,border:`1px solid ${S.cyanBorder}`,borderRadius:6,padding:"8px 18px",fontSize:11,fontWeight:700,color:S.cyan,cursor:"pointer"}}>Try Again</button>
               </div>
             )}
 
@@ -833,7 +885,7 @@ function ChannelPulseSection() {
 
             {!hnLoading && !hnError && hnFetched && hnStories.length === 0 && (
               <div style={{textAlign:"center",padding:"32px",color:S.muted,fontSize:12,background:S.surface,borderRadius:10,marginBottom:20}}>
-                No relevant B2B/AI stories in current top 30 — refresh in a few minutes.
+                No relevant B2B/AI stories in the current top 60 — refresh in a few minutes.
               </div>
             )}
 
@@ -841,7 +893,7 @@ function ChannelPulseSection() {
               <div style={{textAlign:"center",padding:"48px 20px",background:S.surface,borderRadius:10,border:`1px dashed ${S.border}`,marginBottom:20}}>
                 <div style={{fontSize:13,fontWeight:700,color:S.text,marginBottom:8}}>Live Market Signal Feed</div>
                 <div style={{fontSize:12,color:S.muted,marginBottom:16,maxWidth:400,margin:"0 auto 16px"}}>Fetches trending B2B, AI, and SaaS stories from Hacker News in real time — no API key needed.</div>
-                <button onClick={fetchHNSignals} style={{background:S.cyan,border:"none",borderRadius:8,padding:"10px 24px",fontSize:12,fontWeight:800,color:"#09090F",cursor:"pointer",letterSpacing:"0.06em"}}>LOAD LIVE SIGNALS</button>
+                <button onClick={() => fetchHNSignals()} style={{background:S.cyan,border:"none",borderRadius:8,padding:"10px 24px",fontSize:12,fontWeight:800,color:"#09090F",cursor:"pointer",letterSpacing:"0.06em"}}>LOAD LIVE SIGNALS</button>
               </div>
             )}
 
@@ -874,32 +926,33 @@ function ChannelPulseSection() {
 function GTMBlueprintSection() {
   const [subTab, setSubTab] = useState("COMPETITOR GAPS");
 
+  // Positioning hypotheses, not verified facts — each is framed as what Crooked Foot would test in win/loss interviews.
   const weaknesses = [
-    { competitor:"Gong", urgency:"HIGH", urgencyColor:S.red, weaknesses:["Predictive accuracy is limited (5/10) — Gong records conversations but cannot predict deal outcomes with statistical confidence","Deal intelligence is reactive (5/10) — insights surface after calls, not in time to change deal strategy","Forecast transparency is opaque (7/10) — AI-generated forecasts lack explainability for board-level reporting"], croAAdvantage:"Crooked Foot AI predicts deal outcomes 45 days before quarter close with 94% accuracy. Not reactive intelligence — predictive intelligence, with full explainability at every signal." },
-    { competitor:"Clari", urgency:"HIGH", urgencyColor:S.red, weaknesses:["CRM agnostic score is weak (7/10) — Clari's predictive models perform significantly worse outside Salesforce","Ease of ramp is poor (6/10) — average 90-day ramp to full signal confidence reported by enterprise customers","Pricing clarity is low (6/10) — enterprise contracts are heavily negotiated and opaque to prospects in evaluation"], croAAdvantage:"Crooked Foot AI achieves 94% forecast accuracy across Salesforce, HubSpot, and Pipedrive with identical model performance. Full signal confidence in 30 days, transparent usage-based pricing." },
-    { competitor:"Salesforce Einstein", urgency:"MEDIUM", urgencyColor:S.amber, weaknesses:["Predictive accuracy requires 18+ months of historical data to reach usable confidence (6/10)","Ecosystem lock-in forces orgs to run Einstein exclusively within Salesforce — no cross-stack signal synthesis (5/10)","Pricing is opaque and requires Salesforce enterprise licensing that inflates total cost of ownership significantly"], croAAdvantage:"Crooked Foot AI reaches 94% forecast accuracy in 60 days of signal training. CRM-agnostic, transparent pricing, no ecosystem dependency." },
-    { competitor:"Chorus (ZoomInfo)", urgency:"LOW", urgencyColor:S.muted, weaknesses:["Predictive accuracy has degraded since ZoomInfo acquisition (7/10) — product investment shifted to ZI ecosystem","Deal intelligence is primarily conversation-based (5/10) — limited multi-signal synthesis beyond call analysis","Integration with non-ZoomInfo toolstacks requires engineering resources and ongoing maintenance"], croAAdvantage:"Crooked Foot AI is acquisition-proof, open-architecture, and builds deal intelligence from 14+ signal sources — not just calls." },
+    { competitor:"Gong", urgency:"HIGH", urgencyColor:S.red, weaknesses:["Publicly: category leader in Revenue Action Orchestration, now shipping governed custom agents on its Revenue Harness — the 'just records calls' attack no longer works","Hypothesis to test: as Gong adds agents and credit-based pricing, buyers may want simpler, explainable forecasting without a full platform commitment","Hypothesis to test: mid-market teams may find the full Revenue AI OS more than they need for forecast accuracy alone"], croAAdvantage:"Don't fight Gong on breadth. Win the forecast-explainability use case: every number traces to the signals behind it, live in 30 days. Position as complementary where Gong is already deployed." },
+    { competitor:"Clari + Salesloft", urgency:"HIGH", urgencyColor:S.red, weaknesses:["Publicly: merged in Dec 2025 to combine forecasting, conversation intelligence, and sales engagement in one platform","Hypothesis to test: customers of only one legacy product may be evaluating alternatives as products and contracts consolidate","Hypothesis to test: buyers who want forecasting without switching their engagement tool may resist a bundled platform"], croAAdvantage:"Target teams mid-consolidation: a standalone, CRM-agnostic forecasting layer that works with whatever engagement tool they keep." },
+    { competitor:"Salesforce Agentforce", urgency:"MEDIUM", urgencyColor:S.amber, weaknesses:["Publicly: Salesforce's agent platform, built into Sales Cloud and Data 360","Hypothesis to test: value is strongest for teams fully standardized on Salesforce — multi-CRM and HubSpot teams get less of it","Hypothesis to test: buyers may weigh total cost of the broader Salesforce licensing needed to get full value"], croAAdvantage:"Own the multi-CRM and non-Salesforce segment with identical model performance across Salesforce, HubSpot, and Pipedrive." },
+    { competitor:"ZoomInfo (Chorus + GTM.AI)", urgency:"LOW", urgencyColor:S.muted, weaknesses:["Publicly: Chorus now sits inside ZoomInfo's all-in-one AI GTM platform, alongside GTM.AI and its context graph","Hypothesis to test: buyers who want conversation intelligence alone may not want a data-platform purchase","Hypothesis to test: forecasting is not the center of ZoomInfo's story — a gap for forecast-first buyers"], croAAdvantage:"Partner rather than compete: ZoomInfo data can be one of Crooked Foot's 14 signals, while Crooked Foot owns the explainable forecast." },
   ];
 
   const strengths = [
-    { dimension:"Predictive Accuracy", score:"10/10", avg:"6.4", detail:"Crooked Foot AI's multi-signal model synthesizes 14 data streams to achieve 94% forecast accuracy 45 days before quarter close. No competitor matches this with full explainability.", proof:"Salesforce, BlackRock, and Caterpillar revenue teams report 94% forecast accuracy vs. their previous 61% baseline." },
-    { dimension:"Deal Intelligence Depth", score:"10/10", avg:"6.0", detail:"14-signal deal scoring: email engagement, call transcript analysis, stakeholder map tracking, competitive mention detection, CRM activity velocity, and 8 additional signals synthesized in real time.", proof:"HubSpot and Intercom teams reduced at-risk deal surprises by 67% in the first 90 days." },
-    { dimension:"CRM Agnostic Architecture", score:"10/10", avg:"6.2", detail:"Identical model performance across Salesforce, HubSpot, and Pipedrive. No ecosystem dependency. Revenue teams using multi-CRM environments get full signal synthesis without data normalization work.", proof:"McKinsey Digital and Accenture run Crooked Foot AI across 3 CRM instances simultaneously." },
-    { dimension:"Time to Signal Confidence", score:"9/10", avg:"5.8", detail:"30-day ramp to full signal confidence vs. 90-day industry average. Pre-built signal connectors for major CRM, email, and call recording platforms eliminate setup friction.", proof:"Median time to first meaningful forecast improvement: 34 days across enterprise customer cohort." },
-    { dimension:"Pricing Transparency", score:"9/10", avg:"5.6", detail:"Usage-based pricing with transparent per-seat tiers. No enterprise negotiation required. Full feature access at every tier — no feature gating or usage caps on core intelligence signals.", proof:"100% of evaluated enterprises report Crooked Foot AI as the most transparent pricing in competitive evaluation." },
+    { dimension:"Explainability", score:"10/10", avg:"6.3", detail:"Every deal score and forecast shows the signals that produced it — email velocity, stakeholder coverage, competitor mentions, activity decay. Reps and boards can see why, not just what.", proof:"Illustrative: pilot revenue teams report reps acting on flagged deals instead of disputing the score." },
+    { dimension:"Forecast Accuracy", score:"9/10", avg:"7.1", detail:"A multi-signal model synthesizes 14 data streams to reach 94% forecast accuracy 45 days before quarter close.", proof:"Illustrative: Series B–D SaaS cohort moved from a 61% baseline to 94% accuracy." },
+    { dimension:"Time to Value", score:"9/10", avg:"6.8", detail:"30-day ramp to full signal confidence. Pre-built connectors for major CRM, email, and call-recording platforms remove setup friction.", proof:"Illustrative: median 34 days to first meaningful forecast improvement." },
+    { dimension:"CRM-Agnostic Architecture", score:"9/10", avg:"6.5", detail:"Identical model performance across Salesforce, HubSpot, and Pipedrive. Multi-CRM teams get full signal synthesis without data normalization work.", proof:"Illustrative: consulting-firm pilot running across 3 CRM instances at once." },
+    { dimension:"Agent Depth & Ecosystem (honest gap)", score:"6/10", avg:"8.0", detail:"Category leaders now ship governed custom agents, MCP servers, and large partner ecosystems. A new entrant can't match that breadth on day one — so the GTM plan positions around it, not against it.", proof:"Plan: integrate with incumbents via MCP/API instead of trying to replace them." },
   ];
 
   const plays = [
-    { play:"Gong Displacement Campaign", target:"Gong customers whose CROs are experiencing forecast miss frequency or deal surprise rates above 25%", channels:["LinkedIn ABM","Cold Email Sequence","Webinar + Content"],message:"Lead with the distinction between conversation intelligence (what was said) and revenue intelligence (what will happen). Frame Gong as a recording tool, not a prediction tool. Target CROs 60 days before annual contract renewal.", metric:"Target: 50+ Gong displacement opportunities in H2 2026", priority:"P0", priorityColor:S.red },
-    { play:"CRM-Agnostic Positioning vs. Clari", target:"HubSpot and Pipedrive enterprise customers blocked from Clari's model performance guarantees", channels:["Content/SEO","LinkedIn","Salesforce AppExchange Adjacent"],message:"Lead with the message that Clari's predictive models require Salesforce dependency to reach claimed accuracy benchmarks. Position Crooked Foot AI as the platform for the 40% of enterprise B2B teams not on Salesforce.", metric:"Target: Own the non-Salesforce enterprise segment in revenue intelligence", priority:"P0", priorityColor:S.red },
-    { play:"Forecast Accuracy Content Strategy", target:"CROs and VP Sales who have experienced a Q-end forecast miss in the past 18 months", channels:["Content/SEO","LinkedIn Thought Leadership","Email Newsletter"],message:"Build the 'forecast accuracy benchmark' content category — publish industry-specific accuracy data for SaaS, Financial Services, and Healthcare. Become the authoritative voice on what 'good' forecast accuracy looks like before introducing the product.", metric:"Target: 15,000 monthly organic visitors to forecast accuracy content cluster by Q4", priority:"P1", priorityColor:S.amber },
-    { play:"RevOps Persona Demand Gen", target:"RevOps Directors and Revenue Architects who own the intelligence stack and tool selection", channels:["LinkedIn Ads","Webinar Series","Community"],message:"RevOps is the new economic buyer for revenue intelligence. Target the technical and operational layer before going C-suite. Build community credibility, then introduce the product at peak trust.", metric:"Target: 300+ RevOps Director pipeline contacts by end of H2", priority:"P1", priorityColor:S.amber },
-    { play:"Enterprise Velocity Benchmark Report", target:"VP Sales evaluating deal cycle drag and seeking competitive velocity benchmarks by vertical", channels:["Gated Content","PR / Analyst Relations","Events"],message:"Publish an annual Enterprise Sales Velocity Benchmark: deal cycle length, stall point frequency, and AI adoption rate by vertical. Use as both a demand gen asset and an analyst relations play.", metric:"Target: 2,000+ gated downloads, 40+ press mentions in first 60 days", priority:"P2", priorityColor:S.green },
+    { play:"Explainable-Forecast Wedge", target:"CROs already running Gong, Clari, or Agentforce whose boards keep asking 'why this number?'", channels:["LinkedIn ABM","Cold Email Sequence","Webinar + Content"],message:"Don't pitch rip-and-replace. Lead with explainability: 'Keep your stack — add a forecast you can defend.' Tie it to the AI trust gap revenue leaders are already talking about.", metric:"Target: 50+ forecast-wedge opportunities in H1 2027", priority:"P0", priorityColor:S.red },
+    { play:"Non-Salesforce Segment Ownership", target:"HubSpot and Pipedrive enterprise teams, plus multi-CRM orgs after M&A", channels:["Content/SEO","LinkedIn","HubSpot App Marketplace"],message:"Most revenue AI is strongest on Salesforce. Position Crooked Foot as the explainable forecasting layer for teams that aren't — identical accuracy on any CRM.", metric:"Target: own 'HubSpot revenue forecasting' in search and AI answers", priority:"P0", priorityColor:S.red },
+    { play:"AI Search / AEO Authority", target:"CROs and VP Sales researching forecasting tools in ChatGPT, Perplexity, and Google AI Overviews", channels:["AEO / Structured Content","Comparison Pages","Original Research"],message:"Buyers now shortlist vendors in AI answers before visiting a site. Publish citable benchmark data, clear comparison pages, and FAQ-structured content so Crooked Foot is the answer engines' source on forecast accuracy.", metric:"Target: cited in AI answers for 20 priority forecasting queries by Q2 2027", priority:"P1", priorityColor:S.amber },
+    { play:"RevOps Persona Demand Gen", target:"RevOps Directors who own the revenue stack and now build agents themselves", channels:["LinkedIn Ads","Webinar Series","Community"],message:"RevOps is the economic buyer for revenue AI and the team configuring agents. Lead with governance and explainability content, build community credibility, then introduce the product.", metric:"Target: 300+ RevOps Director pipeline contacts by end of H1 2027", priority:"P1", priorityColor:S.amber },
+    { play:"Enterprise Velocity Benchmark Report", target:"VP Sales seeking deal-cycle and stall-point benchmarks by vertical", channels:["Gated Content","PR / Analyst Relations","Events"],message:"Publish an annual Enterprise Sales Velocity Benchmark: cycle length, stall-point frequency, and AI-agent adoption by vertical. Doubles as AEO source material and an analyst-relations play.", metric:"Target: 2,000+ gated downloads, 40+ press mentions in first 60 days", priority:"P2", priorityColor:S.green },
   ];
 
   return (
     <div id="gtm-blueprint" style={{padding:"72px 36px",maxWidth:1200,margin:"0 auto"}}>
-      <SectionHeader number="02" accent="GTM BLUEPRINT" title="Competitive GTM Blueprint" sub="A full go-to-market strategy framework — competitive positioning, ICP architecture, messaging differentiation, and channel sequencing. Use this as a template for any B2B SaaS GTM motion." />
+      <SectionHeader number="02" accent="GTM STRATEGY" title="Competitive GTM Blueprint" sub="A full go-to-market strategy framework — competitive positioning, ICP architecture, messaging differentiation, and channel sequencing. Use this as a template for any B2B SaaS GTM motion." />
 
       <SubTab tabs={["COMPETITOR GAPS","PRODUCT STRENGTHS","GTM PLAYS"]} active={subTab} onSelect={setSubTab} />
 
@@ -912,16 +965,16 @@ function GTMBlueprintSection() {
                 <span style={{fontSize:10,fontWeight:700,letterSpacing:"0.08em",background:`${c.urgencyColor}15`,border:`1px solid ${c.urgencyColor}35`,color:c.urgencyColor,padding:"4px 14px",borderRadius:100}}>{c.urgency} PRIORITY</span>
               </div>
               <div style={{padding:24}}>
-                <div style={{fontSize:10,fontWeight:700,letterSpacing:"0.12em",textTransform:"uppercase",color:S.muted,marginBottom:12}}>WHERE THEY FALL SHORT</div>
+                <div style={{fontSize:10,fontWeight:700,letterSpacing:"0.12em",textTransform:"uppercase",color:S.muted,marginBottom:12}}>PUBLIC POSITION + HYPOTHESES TO VALIDATE IN WIN/LOSS</div>
                 <div style={{display:"flex",flexDirection:"column",gap:8,marginBottom:20}}>
                   {c.weaknesses.map((w,j)=>(
                     <div key={j} style={{fontSize:13,color:S.muted,display:"flex",alignItems:"flex-start",gap:8,lineHeight:1.65}}>
-                      <span style={{color:S.red,flexShrink:0,marginTop:2,fontWeight:700}}>✕</span>{w}
+                      <span style={{color:S.muted,flexShrink:0,marginTop:2,fontWeight:700}}>→</span>{w}
                     </div>
                   ))}
                 </div>
                 <div style={{padding:"14px 16px",background:S.elevated,borderRadius:8,borderLeft:`3px solid ${S.cyan}`}}>
-                  <div style={{fontSize:10,fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",color:S.cyan,marginBottom:6}}>CROOKED FOOT AI ADVANTAGE</div>
+                  <div style={{fontSize:10,fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",color:S.cyan,marginBottom:6}}>CROOKED FOOT AI POSITIONING</div>
                   <div style={{fontSize:13,color:S.text,lineHeight:1.65}}>{c.croAAdvantage}</div>
                 </div>
               </div>
@@ -937,14 +990,14 @@ function GTMBlueprintSection() {
               <div style={{padding:"16px 24px",borderBottom:`1px solid ${S.border}`,display:"flex",alignItems:"center",justifyContent:"space-between",background:S.elevated}}>
                 <div style={{fontSize:15,fontWeight:800,color:S.text}}>{s.dimension}</div>
                 <div style={{display:"flex",alignItems:"center",gap:10}}>
-                  <span style={{fontSize:10,fontWeight:700,background:S.greenDim,border:`1px solid rgba(0,229,138,0.3)`,color:S.green,padding:"4px 12px",borderRadius:100}}>CROOKED FOOT: {s.score}</span>
+                  <span style={{fontSize:10,fontWeight:700,background:parseInt(s.score)>=8?S.greenDim:S.amberDim,border:`1px solid ${parseInt(s.score)>=8?"rgba(4,120,87,0.3)":"rgba(180,83,9,0.3)"}`,color:parseInt(s.score)>=8?S.green:S.amber,padding:"4px 12px",borderRadius:100}}>CROOKED FOOT: {s.score}</span>
                   <span style={{fontSize:10,fontWeight:700,background:"rgba(0,0,0,0.04)",border:"1px solid rgba(0,0,0,0.08)",color:S.muted,padding:"4px 12px",borderRadius:100}}>AVG: {s.avg}/10</span>
                 </div>
               </div>
               <div style={{padding:24}}>
                 <div style={{fontSize:14,color:S.text,lineHeight:1.75,marginBottom:16}}>{s.detail}</div>
                 <div style={{padding:"12px 16px",background:S.elevated,borderRadius:8,borderLeft:`3px solid ${S.green}`}}>
-                  <div style={{fontSize:10,fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",color:S.green,marginBottom:6}}>PROOF POINTS</div>
+                  <div style={{fontSize:10,fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",color:S.green,marginBottom:6}}>PROOF POINTS (ILLUSTRATIVE)</div>
                   <div style={{fontSize:13,color:S.muted,lineHeight:1.65}}>{s.proof}</div>
                 </div>
               </div>
@@ -984,7 +1037,7 @@ function GTMBlueprintSection() {
             </div>
           ))}
           <div style={{background:S.surface,border:`2px solid ${S.cyanBorder}`,borderRadius:12,padding:28,textAlign:"center",boxShadow:"0 1px 4px rgba(0,0,0,0.05)"}}>
-            <div style={{fontSize:17,fontWeight:700,color:S.text,lineHeight:1.65}}>Every GTM play above is rooted in measurable competitive intelligence. Crooked Foot AI doesn't need to manufacture positioning — it needs to amplify the advantages it already has against a category that stopped innovating on accuracy.</div>
+            <div style={{fontSize:17,fontWeight:700,color:S.text,lineHeight:1.65}}>Every play above starts from an honest read of the 2026 market: incumbents now ship agents, so Crooked Foot AI shouldn't fight on breadth. It wins by being the forecast leaders can explain — and by showing up where buyers now research, in AI answers.</div>
           </div>
         </div>
       )}
@@ -994,64 +1047,17 @@ function GTMBlueprintSection() {
 
 /* ── CAMPAIGN STUDIO SECTION ── */
 function CampaignStudioSection() {
-  const VERTICALS = ["SaaS / Technology","Financial Services","Healthcare","Manufacturing","Professional Services"];
+  const VERTICALS = ["SaaS / Technology","Financial Services","Healthcare & Life Sciences","Manufacturing & Industrial","Professional Services"];
   const PERSONAS  = ["VP of Sales","CRO / Chief Revenue Officer","RevOps Director","VP of Marketing"];
-  const TRIGGERS  = ["Gong Replacement","Forecast Accuracy","Pipeline Visibility","Sales Velocity","Competitive Loss Rate"];
+  const TRIGGERS  = ["AI Trust Gap","Forecast Accuracy","Pipeline Visibility","Sales Velocity","Competitive Loss Rate"];
 
   const [vertical, setVertical] = useState("SaaS / Technology");
   const [persona,  setPersona]  = useState("VP of Sales");
-  const [trigger,  setTrigger]  = useState("Gong Replacement");
+  const [trigger,  setTrigger]  = useState("AI Trust Gap");
   const [result,   setResult]   = useState(null);
   const [loading,  setLoading]  = useState(false);
   const [copied,   setCopied]   = useState({});
-  const [sourceContent,   setSourceContent]   = useState("");
-  const [sourceExtracted, setSourceExtracted] = useState(false);
   const outputRef = useRef(null);
-
-  const extractFromSource = () => {
-    if (!sourceContent.trim()) return;
-    const txt = sourceContent.toLowerCase();
-    const pick = (map) => {
-      let best=null, top=0;
-      map.forEach(({kws,val})=>{ const s=kws.filter(k=>txt.includes(k)).length; if(s>top){top=s;best=val;}});
-      return best;
-    };
-    const t = pick([
-      {kws:["forecast","accuracy","predict","94%","number"],         val:"94% Forecast Accuracy"},
-      {kws:["gong","conversation intelligence","records","vs"],       val:"Gong vs. Revenue Intelligence"},
-      {kws:["pipeline review","8 minute","meeting","report"],        val:"Pipeline Review in 8 Minutes"},
-      {kws:["deal velocity","28%","cycle","speed"],                  val:"28% Deal Velocity Gain"},
-      {kws:["crm","agnostic","architecture","integrat","stack"],     val:"CRM-Agnostic Architecture"},
-    ]);
-    const p = pick([
-      {kws:["cro","chief revenue","revenue leader","board"],         val:"CRO / Chief Revenue"},
-      {kws:["vp sales","vp of sales","sales leader","quota"],        val:"VP of Sales"},
-      {kws:["revops","revenue operations","forecast process"],       val:"RevOps Director"},
-      {kws:["enablement","coaching","training","rep"],               val:"Sales Enablement"},
-      {kws:["cfo","finance","budget","plan"],                        val:"CFO / Finance"},
-    ]);
-    const v = pick([
-      {kws:["saas","software","arr","nrr","churn"],                  val:"SaaS / Technology"},
-      {kws:["bank","fintech","wealth","aum","financial"],            val:"Financial Services"},
-      {kws:["health","clinical","medtech","pharma"],                 val:"Healthcare & Life Sciences"},
-      {kws:["manufactur","industrial","oem","supply chain"],         val:"Manufacturing & Industrial"},
-      {kws:["consulting","professional services","advisory"],        val:"Professional Services"},
-    ]);
-    const g = pick([
-      {kws:["authority","thought lead","expert","insight"],          val:"Authority"},
-      {kws:["aware","introduc","new","announc","reach"],             val:"Awareness"},
-      {kws:["convert","demo","sign up","trial"],                     val:"Conversion"},
-      {kws:["engag","comment","question","community"],               val:"Engagement"},
-      {kws:["launch","release","announc","new product"],             val:"Launch"},
-    ]);
-    if(t) setTopic(t);
-    if(p) setPersona(p);
-    if(v) setVertical(v);
-    if(g) setGoal(g);
-    setResult(null);
-    setSourceExtracted(true);
-    setTimeout(()=>setSourceExtracted(false), 3000);
-  };
 
   const handleGenerate = () => {
     setLoading(true);
@@ -1081,7 +1087,7 @@ function CampaignStudioSection() {
   return (
     <div id="campaign-studio" style={{background:S.surface,borderTop:`1px solid ${S.border}`}}>
       <div style={{maxWidth:1200,margin:"0 auto",padding:"0 36px"}}>
-        <SectionHeader number="01" accent="GTM DESIGN STUDIO" title="Generate Campaign Briefs Instantly" sub="Select a vertical, buyer persona, and campaign trigger to generate a full campaign brief: LinkedIn ad copy, cold email opener, and landing page headlines. All copy is illustrative — adapt for your product." />
+        <SectionHeader number="01" accent="CAMPAIGN STUDIO" title="Generate Campaign Briefs Instantly" sub="Select a vertical, buyer persona, and campaign trigger to generate a full campaign brief: LinkedIn ad copy, cold email opener, and landing page headlines. All copy is illustrative — adapt for your product." />
       </div>
       <div className="studio-layout" style={{minHeight:600,borderTop:`1px solid ${S.border}`}}>
         {/* Left panel */}
@@ -1116,7 +1122,7 @@ function CampaignStudioSection() {
                 Choose a vertical, persona, and campaign trigger on the left, then click <span style={{color:S.cyan,fontWeight:600}}>GENERATE BRIEF</span> to get a LinkedIn ad, cold email, and landing page ready to deploy.
               </div>
               <div style={{display:"flex",gap:10,marginTop:24,flexWrap:"wrap",justifyContent:"center"}}>
-                {["40 Combinations","Instant Output","Copy to Clipboard","Zero API Cost"].map(f=>(
+                {["100 Combinations","10 Hand-Written Briefs","Copy to Clipboard","Template Engine — No API Calls"].map(f=>(
                   <span key={f} style={{fontSize:11,fontWeight:600,color:S.muted,background:S.elevated,border:`1px solid ${S.border}`,padding:"6px 14px",borderRadius:100}}>{f}</span>
                 ))}
               </div>
@@ -1164,7 +1170,7 @@ function CampaignStudioSection() {
 /* ── CONTENT ENGINE SECTION ── */
 const CE_TOPICS = [
   "94% Forecast Accuracy",
-  "Gong vs. Revenue Intelligence",
+  "Explainable Revenue AI",
   "Pipeline Review in 8 Minutes",
   "28% Deal Velocity Gain",
   "CRM-Agnostic Architecture",
@@ -1236,7 +1242,7 @@ Result: 94% forecast accuracy — 45 days before quarter close.
 
 Not a coincidence. A model.
 
-4/ The CROs hitting quota in 2026 are the ones who stopped building forecasts from CRM updates and started building them from deal signals.
+4/ The CROs hitting quota in 2027 are the ones who stopped building forecasts from CRM updates and started building them from deal signals.
 
 You can't manage what you can't measure.
 
@@ -1246,8 +1252,8 @@ And you can't measure what your reps are choosing to tell you.`,
   },
 
   "94% Forecast Accuracy|LinkedIn|Authority": {
-    hook: "Your Q3 forecast is probably wrong. Here's why — and it's not your reps.",
-    body: `Your Q3 forecast is probably wrong. Here's why — and it's not your reps.
+    hook: "Your next forecast is probably wrong. Here's why — and it's not your reps.",
+    body: `Your next forecast is probably wrong. Here's why — and it's not your reps.
 
 The average B2B revenue forecast misses by 28%.
 
@@ -1318,7 +1324,7 @@ Link in bio — run a free forecast audit.`,
     body: `Title: Why 60% of B2B Revenue Forecasts Are Wrong (And How to Fix It)
 
 [0:00 – 0:45] HOOK
-Show a real pipeline review scenario. CRO presents confident Q3 number.
+Show a real pipeline review scenario. CRO presents a confident quarterly number.
 Cut to: "That quarter missed by 31%."
 Open loop: "This is the architecture problem no one's talking about."
 
@@ -1388,138 +1394,126 @@ That's not a product claim. It's a structural advantage.
     meta: "~350 words · one clear lens · skimmable section headers · reply CTA drives engagement",
   },
 
-  /* ── GONG VS. REVENUE INTELLIGENCE ── */
-  "Gong vs. Revenue Intelligence|X Thread|Authority": {
-    hook: "Gong is great. It's also not what you think it is.",
-    body: `Gong is great. It's also not what you think it is.
+  /* ── EXPLAINABLE REVENUE AI ── */
+  "Explainable Revenue AI|X Thread|Authority": {
+    hook: "Every revenue platform shipped AI agents this year. Almost none can show their work.",
+    body: `Every revenue platform shipped AI agents this year. Almost none can show their work.
 
-A thread on the difference between conversation intelligence and revenue intelligence — and why it matters more than people admit.
+A thread on why explainability is the next revenue AI battleground.
 
-1/ Conversation intelligence answers: "What happened on that call?"
-Revenue intelligence answers: "Which deals will close?"
+1/ The agent wave is real.
+Gong, Clari + Salesloft, Agentforce, Outreach, HubSpot — all now sell agents that research accounts, flag risk, and draft follow-ups.
 
-These are not the same question.
+Capability isn't the bottleneck anymore.
 
-2/ Gong records. It analyzes sentiment. It flags next steps.
-It tells you what your rep said, how the prospect responded, and whether the right topics came up.
+2/ Trust is.
+A rep who can't see why a deal got flagged will ignore the flag.
+A board that can't see why the forecast moved will discount it.
 
-All of that is valuable.
+An unexplained score is just another number to work around.
 
-None of it tells you what the deal will do.
+3/ What "explainable" actually means:
+→ Every score lists the signals behind it
+→ Every forecast change shows what moved
+→ Every agent action leaves an audit trail
+→ A human can disagree, and the model learns from it
 
-3/ Revenue intelligence reads behavior across the full deal — not just calls.
-→ Email response patterns
-→ Stakeholder map completeness
-→ CRM activity velocity
-→ Competitive signal detection
-→ Historical deal pattern matching
+4/ The teams getting value from revenue AI aren't the ones with the most agents.
+They're the ones whose people believe the output.
 
-It doesn't care what was said. It cares what people are doing.
+5/ Before you buy another agent, ask the vendor one question:
+"Show me why this deal scored a 42."
 
-4/ The distinction shows up at quarter-end.
-
-Conversation intelligence tells you your last call went great.
-Revenue intelligence tells you the deal went cold two weeks ago.
-
-One is a rearview mirror. The other is a windshield.
-
-5/ Both have a place. But if your forecast keeps missing — it's probably because you're looking backward at calls when you should be looking forward at signals.
-
-What does your current intelligence stack actually tell you about what will close?`,
-    cta: "What's your current stack — Gong, Clari, something else?",
-    meta: "5 tweets · strong debate hook · drives replies · no hashtags",
+If the answer is a shrug, you have your answer.`,
+    cta: "What's the one AI output your team ignores most?",
+    meta: "5 tweets · timely angle · debate-friendly close · no hashtags",
   },
 
-  "Gong vs. Revenue Intelligence|LinkedIn|Conversion": {
-    hook: "Gong tells you what was said. Crooked Foot tells you what will happen.",
-    body: `Gong tells you what was said. Crooked Foot tells you what will happen.
+  "Explainable Revenue AI|LinkedIn|Conversion": {
+    hook: "Your AI agent flagged the deal. Your rep ignored it. Both were behaving rationally.",
+    body: `Your AI agent flagged the deal. Your rep ignored it. Both were behaving rationally.
 
-That's not a knock on Gong. It's a distinction that matters.
+The agent saw risk. The rep saw a score with no reason attached.
 
-Conversation intelligence and revenue intelligence solve different problems.
+This is the gap most revenue teams hit after rolling out AI in 2026:
 
-Conversation intelligence is retrospective. It makes you better at the next call.
+→ The tools got smarter
+→ The adoption didn't follow
+→ Pipeline reviews still run on gut feel, now with an extra dashboard nobody trusts
 
-Revenue intelligence is predictive. It tells you which deals are going to close before your reps know.
+Here's what changes when every output shows its work:
 
-Here's where the gap shows up in practice:
+→ "Deal at risk" becomes "economic buyer silent 18 days + competitor named on the last call"
+→ Reps fix the actual problem instead of debating the score
+→ The CRO can defend the forecast to the board line by line
 
-→ A deal shows "Stage 4" in your CRM
-→ The last two calls scored great in Gong
-→ Email response velocity has been slowing for 3 weeks
-→ The economic buyer went quiet after the pricing conversation
-→ A competitor was mentioned in a side conversation your rep didn't log
+That's the difference between AI that's deployed and AI that's used.
 
-Gong caught the calls. It didn't catch the drift.
-
-Revenue intelligence catches the drift.
-
-If you've been relying on call recordings to understand pipeline health — there's a faster signal.
-
-We're running free pipeline health audits this month. 30 minutes, no pitch. Just show you where the drift is happening in your Q2 pipeline.
+We're running free pipeline explainability audits this month. 30 minutes, no pitch — we'll show you which of your deals carry hidden risk and exactly why.
 
 Interested? Comment "audit" or DM me directly.`,
-    cta: "Comment 'audit' or DM for a free pipeline health review",
-    meta: "~250 words · soft conversion CTA · 'comment audit' drives LinkedIn algorithm",
+    cta: "Comment 'audit' or DM for a free pipeline explainability review",
+    meta: "~220 words · soft conversion CTA · 'comment audit' drives LinkedIn reach",
   },
 
-  "Gong vs. Revenue Intelligence|TikTok Script|Awareness": {
-    hook: "Hot take: Gong is not a revenue intelligence platform.",
+  "Explainable Revenue AI|TikTok Script|Awareness": {
+    hook: "Hot take: an AI deal score you can't explain is worse than no score at all.",
     body: `[HOOK — 0:00-0:03]
-Hot take: Gong is not a revenue intelligence platform.
+Hot take: an AI deal score you can't explain is worse than no score at all.
 
 [TENSION — 0:03-0:10]
-It's a great call recording tool. But if you think it's telling you which deals will close — it isn't.
+Because now your rep has to argue with a robot before they can do their job.
 
 [EXPLAIN — 0:10-0:28]
-Gong tells you what happened on Tuesday's call.
-Revenue intelligence tells you what your pipeline will do in 30 days.
+Every sales tool has AI agents now. That part's solved.
+What isn't solved: trust.
 
 Here's the difference:
-→ Call recording = rearview mirror
-→ Revenue intelligence = windshield
+→ Black-box score: "Deal health: 42." Okay… why?
+→ Explainable score: "Buyer went quiet 18 days. Competitor named on last call."
 
-One shows you where you've been. The other shows you where you're going.
+One gets ignored. One gets acted on.
 
 [PROOF — 0:28-0:40]
-The teams that switched from call-first to signal-first are hitting 94% forecast accuracy vs. the industry average of 61%.
-
-That gap doesn't come from better calls. It comes from better signals.
+Teams that can see why the AI made a call actually use it. That's the whole game.
 
 [CTA — 0:40-0:47]
-What does your current intelligence stack actually tell you about what will close this quarter?
+What's the AI output your team ignores most? Tell me below.
 
-Link in bio — see the benchmark.`,
-    cta: "Link in bio — see the forecast accuracy benchmark.",
-    meta: "~47 sec · 'hot take' hook is scroll-stopper · keep energy up in delivery",
+Follow for more on what actually moves B2B revenue.`,
+    cta: "Comment the AI output your team ignores most + follow",
+    meta: "~47 sec · 'hot take' hook is the scroll-stopper · visual: split screen black-box score vs. explained score",
   },
 
-  "Gong vs. Revenue Intelligence|Newsletter|Authority": {
-    hook: "Conversation intelligence vs. revenue intelligence: what the distinction actually costs you",
-    body: `**Conversation intelligence vs. revenue intelligence: what the distinction actually costs you**
+  "Explainable Revenue AI|Newsletter|Authority": {
+    hook: "The AI trust gap: why revenue teams aren't using the agents they bought",
+    body: `**The AI trust gap: why revenue teams aren't using the agents they bought**
 
-The revenue intelligence category has a terminology problem. Most platforms use the terms interchangeably. Most buyers don't know the difference. This is expensive.
+2026 was the year every revenue platform shipped AI agents. Account research, deal-risk flags, follow-up drafts, forecast calls — all automated.
 
-**What conversation intelligence actually does**
-Records calls, transcribes them, and surfaces patterns: topics mentioned, sentiment shifts, competitive names dropped, next steps committed to. Gong, Chorus, and Kaia are the category leaders. They are genuinely good at this.
+Adoption hasn't kept pace. The reason isn't capability. It's trust.
 
-**What revenue intelligence actually does**
-Synthesizes signals across the entire deal — not just calls — to predict deal outcomes. Email engagement, stakeholder breadth, CRM activity velocity, and historical close pattern matching. The goal is not better call review. It's accurate forecast.
+**What changed in the category**
+Revenue intelligence vendors stopped competing on whether they have AI and started competing on context — how much of the deal their agents can see. Mergers, MCP servers, and agent builders all point the same direction: more data, more automation.
 
-**The cost of confusing the two**
-Teams that optimize for conversation intelligence get better at call analysis. Teams that optimize for revenue intelligence get more accurate forecasts. These are different outcomes.
+**What didn't change**
+A rep still won't act on a score they can't explain. A board still won't accept a forecast nobody can defend. More context doesn't help if the output stays a black box.
 
-A team running Gong religiously still missed Q3 by 31% — not because they didn't review their calls. Because three deals that looked healthy in call analysis had been drifting in signal data for six weeks.
+**What explainable looks like in practice**
+1. Every score lists its top contributing signals
+2. Every forecast change shows what moved and by how much
+3. Every agent action is logged and reviewable
+4. People can override the model, and the override is captured as feedback
 
-**The practical question**
-When your CRO presents the Q3 forecast on Monday, what is it actually built on? Call sentiment? Stage data? Rep-submitted CRM updates? Or deal signal synthesis across 14 behavioral inputs?
+**The question to ask your team this week**
+"Which AI output do we routinely ignore?" Whatever it is, ask why. The answer is usually "we don't know where the number came from."
 
-The answer tells you which category you actually need.
+That's not a model problem. It's a design problem — and it's fixable.
 
 ---
 *Next issue: the 14 signals that outperform CRM stage data in predicting deal close.*`,
     cta: "Next issue: the 14 signals that outperform CRM stage data",
-    meta: "~350 words · builds authority · open loop CTA drives next-issue opens",
+    meta: "~320 words · builds authority · open-loop CTA drives next-issue opens",
   },
 
   /* ── PIPELINE REVIEW IN 8 MINUTES ── */
@@ -1536,7 +1530,7 @@ Here's what most enterprise pipeline reviews actually look like:
 
 This is a workflow problem disguised as a management problem.
 
-BlackRock runs their pipeline review in 8 minutes. Not because they have fewer deals. Because they changed what the review is built on.
+One fintech sales team we work with runs its pipeline review in 8 minutes. Not because it has fewer deals. Because they changed what the review is built on.
 
 Instead of pulling reports → deal intelligence is pre-delivered to the CRO's inbox.
 
@@ -1575,7 +1569,7 @@ If you're spending the meeting figuring out what's in the pipeline — the meeti
 3/ What the 8 minutes is actually for:
 → "Do we redeploy resources on deal X?" — 2 min
 → "Do we accelerate or adjust on deal Y?" — 2 min
-→ "What's the real Q3 number?" — 90 seconds
+→ "What's the real number this quarter?" — 90 seconds
 → "What do we need to change this week?" — 2.5 min
 
 That's it. Everything else was already answered by the intelligence layer.
@@ -1611,7 +1605,7 @@ What that looks like:
 → Forecast confidence score from behavior, not rep opinion
 
 [PROOF — 0:32-0:42]
-BlackRock runs their pipeline review in 8 minutes now.
+One fintech sales team runs its pipeline review in 8 minutes now.
 Not because they have fewer deals. Because they changed the architecture.
 
 [CTA — 0:42-0:48]
@@ -1624,8 +1618,8 @@ Link in bio — see the setup.`,
 
   /* ── 28% DEAL VELOCITY GAIN ── */
   "28% Deal Velocity Gain|LinkedIn|Conversion": {
-    hook: "Caterpillar increased deal velocity by 28% in 90 days. Here's what changed.",
-    body: `Caterpillar increased deal velocity by 28% in 90 days. Here's what changed.
+    hook: "One industrial manufacturer increased deal velocity by 28% in 90 days. Here's what changed.",
+    body: `One industrial manufacturer increased deal velocity by 28% in 90 days. Here's what changed.
 
 It wasn't a new sales methodology. It wasn't a new hire.
 
@@ -1637,7 +1631,7 @@ Here's the pattern we see across almost every enterprise sales cycle:
 → Most teams treat each stall as a one-off rep issue
 → Nobody looks at the structural pattern across the pipeline
 
-At Caterpillar, the pattern was clear: deals were moving fast to Stage 3, then sitting there for 47 days on average before either advancing or dying.
+At this manufacturer, the pattern was clear: deals were moving fast to Stage 3, then sitting there for 47 days on average before either advancing or dying.
 
 Not because of rep performance. Because of a systematic gap in stakeholder engagement at the technical evaluation stage.
 
@@ -1677,7 +1671,7 @@ The signal shows up when you look across:
 → Drop-off rate by stage
 → What activity (or lack of it) correlates with advancement
 
-3/ Caterpillar's Stage 3 stall was systematic: 47-day average sit before advance or death. Zero stakeholder engagement signals at the technical eval layer.
+3/ One manufacturer's Stage 3 stall was systematic: 47-day average sit before advance or death. Zero stakeholder engagement signals at the technical eval layer.
 
 Fix: structured technical champion program + 14-day re-engagement trigger.
 
@@ -1704,8 +1698,8 @@ Every enterprise sales cycle has 2–3 places where deals consistently stop movi
 **What the data shows**
 Across 200+ enterprise B2B pipeline reviews, the same pattern emerges: one stage is responsible for 60–70% of total deal cycle drag. It's rarely the stage teams think it is. Discovery and demo stages look slow on the surface. The real stall is almost always at technical evaluation or procurement.
 
-**The Caterpillar case**
-Caterpillar's sales cycle averaged 180 days. Stage 3 (technical evaluation) averaged 47 days with a 38% drop-off rate. The diagnosis: deals were moving into technical eval without a confirmed technical champion on the buyer side. Without a champion, eval meetings got rescheduled indefinitely.
+**The industrial manufacturer case (illustrative)**
+The company's sales cycle averaged 180 days. Stage 3 (technical evaluation) averaged 47 days with a 38% drop-off rate. The diagnosis: deals were moving into technical eval without a confirmed technical champion on the buyer side. Without a champion, eval meetings got rescheduled indefinitely.
 
 The fix was structural, not motivational:
 - A required technical champion confirmation step before Stage 3 entry
@@ -1727,22 +1721,18 @@ The pattern is almost always there. It just requires looking at the pipeline str
 
   /* ── CRM-AGNOSTIC ARCHITECTURE ── */
   "CRM-Agnostic Architecture|LinkedIn|Conversion": {
-    hook: "40% of enterprise B2B teams don't run Salesforce. Clari doesn't work well for them.",
-    body: `40% of enterprise B2B teams don't run Salesforce. Clari doesn't work well for them.
+    hook: "Plenty of enterprise B2B teams don't run Salesforce. Most revenue AI was designed as if they do.",
+    body: `Plenty of enterprise B2B teams don't run Salesforce. Most revenue AI was designed as if they do.
 
-That's not a criticism — it's a documented limitation. Clari's predictive models are trained on Salesforce data. Outside that ecosystem, forecast accuracy drops significantly.
+HubSpot shops. Pipedrive teams. Orgs running two CRMs after an acquisition.
 
-For HubSpot shops. For Pipedrive teams. For orgs running multi-CRM environments.
-
-The platform that claims to give you 90%+ forecast accuracy assumes you're on the stack they optimized for.
-
-Most enterprise buyers find this out after they've signed.
+When a vendor quotes 90%+ forecast accuracy, ask which stack that benchmark was measured on.
 
 Crooked Foot AI was architected from day one to be CRM-agnostic. Identical model performance across Salesforce, HubSpot, and Pipedrive. No data normalization work. No degraded accuracy outside the flagship integration.
 
 The philosophy: revenue intelligence should be a layer on top of your data — not a product designed around one vendor's data model.
 
-If you're on HubSpot or running a mixed CRM environment and you've been told you can't get Clari-quality intelligence — that's not a stack problem. It's a vendor problem.
+If you're on HubSpot or running a mixed CRM environment and you've been told enterprise-grade forecasting isn't for you — that's not a stack problem. It's a vendor problem.
 
 We're running CRM-agnostic accuracy demos this month. 30 minutes, live model on your data, no commitment.
 
@@ -1755,14 +1745,14 @@ Reply "HubSpot" or "mixed stack" and I'll send you details.`,
     hook: "Revenue intelligence has a dirty secret: most platforms only work well on Salesforce.",
     body: `Revenue intelligence has a dirty secret: most platforms only work well on Salesforce.
 
-Here's what that means for the 40% of enterprise B2B teams who aren't.
+Here's what that means for the many enterprise B2B teams who aren't.
 
 1/ The pitch: "Our AI predicts deal outcomes with 90%+ accuracy."
 
-The fine print: accuracy benchmarks are measured on Salesforce-normalized data. On HubSpot, accuracy drops. On Pipedrive, it drops further. On a mixed environment? Good luck.
+The question to ask: which CRM was that benchmark measured on? If it's Salesforce-only, it may not hold for HubSpot, Pipedrive, or a mixed environment.
 
 2/ Why it happens:
-These platforms were built when Salesforce had 80%+ enterprise market share. Their models learned on Salesforce data. Their integrations were optimized for Salesforce field structures.
+Many revenue tools grew up on Salesforce data and Salesforce field structures. That made sense when Salesforce was the default.
 
 The market shifted. The models didn't.
 
@@ -1782,31 +1772,29 @@ Ask the vendor: "What's your forecast accuracy benchmark specifically on HubSpot
 
 Identical architecture. Identical accuracy. Regardless of your CRM.
 
-For 40% of the market, that shouldn't be a differentiator. But here we are.`,
+For a big share of the market, that shouldn't be a differentiator. But here we are.`,
     cta: "What's your CRM stack? Curious how many non-Salesforce shops are in the thread.",
     meta: "5 tweets · punches at category assumption · triggers replies from HubSpot users",
   },
 };
 
-function personalizeCopy(content, vertical, persona) {
+function personalizeCopy(content, vertical, persona, platform) {
   if (!content) return content;
   const v = VERTICAL_CONTEXT[vertical];
   const p = PERSONA_CONTEXT[persona];
   if (!v || !p) return content;
 
-  // Prepend persona hook — no brittle mid-sentence replacements
-  const hook = `${p.hook}\n\n${content.hook}`;
+  // Keep one hook. The persona opener is offered as an alternate, not stacked on top.
+  const altHook = p.hook;
 
-  // Append vertical proof point after body copy
-  const body = `${content.body}\n\nValidated with ${v.proof} — focused on ${v.metric}.`;
+  // Vertical proof line only on long-form formats — it breaks tweet/script/outline structure.
+  const longForm = platform === "LinkedIn" || platform === "Newsletter";
+  const body = longForm ? `${content.body}\n\nIllustrative proof: ${v.proof} — focused on ${v.metric}.` : content.body;
 
-  // Persona-specific CTA
   const cta = p.cta;
-
-  // Tag the meta line
   const meta = `[${p.tag} · ${v.tag}] ${content.meta || ""}`.trim();
 
-  return { ...content, hook, body, cta, meta };
+  return { ...content, altHook, body, cta, meta };
 }
 
 /* ── Per-topic facts used by the platform-native generator ── */
@@ -1815,15 +1803,15 @@ const TOPIC_FACTS = {
     stat: "94% forecast accuracy — 45 days before quarter close",
     pain: "Most CROs don't know their forecast is wrong until it's too late",
     mechanism: "14 behavioral deal signals — not self-reported CRM data",
-    proof: "Databricks, Caterpillar, and Honeywell",
-    hook_angle: "Your Q3 forecast is probably wrong. Here's why.",
+    proof: "Illustrative: SaaS, fintech, and industrial revenue teams",
+    hook_angle: "Your next forecast is probably wrong. Here's why.",
   },
-  "Gong vs. Revenue Intelligence": {
-    stat: "Predictive deal intelligence vs. reactive call recordings",
-    pain: "Conversation intelligence tells you what happened — not what's about to",
-    mechanism: "Signal-based deal prediction layered over any call tool you already use",
-    proof: "Enterprise sales teams running Gong alongside Crooked Foot AI",
-    hook_angle: "Gong tells you what was said. We tell you what happens next.",
+  "Explainable Revenue AI": {
+    stat: "Deal scores and forecasts that show the signals behind every number",
+    pain: "Revenue teams bought AI agents but don't act on outputs they can't explain",
+    mechanism: "Explainable scoring — every flag lists the signals that triggered it",
+    proof: "Illustrative: SaaS and fintech revenue teams in pilot",
+    hook_angle: "Every revenue platform has AI agents now. Almost none can show their work.",
   },
   "Pipeline Review in 8 Minutes": {
     stat: "Full pipeline review in 8 minutes — not 3 hours",
@@ -1836,15 +1824,15 @@ const TOPIC_FACTS = {
     stat: "28% faster deal cycles in 90 days",
     pain: "Deals stall because reps don't know which signals to act on next",
     mechanism: "Early deal-risk detection combined with next-action scoring",
-    proof: "Caterpillar's enterprise B2B revenue team",
-    hook_angle: "Caterpillar cut their deal cycle by 28% in 90 days. Here's what changed.",
+    proof: "Illustrative: an industrial manufacturer's enterprise sales team",
+    hook_angle: "One industrial sales team cut its deal cycle by 28% in 90 days. Here's what changed.",
   },
   "CRM-Agnostic Architecture": {
     stat: "Identical forecast accuracy on HubSpot, Pipedrive, and Salesforce",
-    pain: "40% of B2B teams don't run Salesforce — but every competitor was built for it",
+    pain: "Plenty of B2B teams don't run Salesforce — but most revenue AI was built Salesforce-first",
     mechanism: "Same model architecture and accuracy benchmarks regardless of CRM input",
     proof: "HubSpot shops, Pipedrive teams, and mixed-CRM enterprise environments",
-    hook_angle: "40% of enterprise B2B doesn't run Salesforce. Most AI tools were built as if they do.",
+    hook_angle: "Plenty of enterprise B2B teams don't run Salesforce. Most revenue AI was built as if they do.",
   },
 };
 
@@ -1953,38 +1941,48 @@ function ContentEngineSection() {
   const extractFromSource = () => {
     if (!sourceContent.trim()) return;
     const txt = sourceContent.toLowerCase();
+    // Whole-word matching; a trailing "*" marks a stem (e.g. "manufactur*"). Optional weight: ["launch",2].
+    const esc = x => x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+    const hit = term => {
+      const stem = term.endsWith("*"); const t = stem ? term.slice(0,-1) : term;
+      const tail = !stem && /\w$/.test(t) ? "\\b" : "";
+      return new RegExp("(^|[^a-z0-9])" + esc(t) + tail, "i").test(txt);
+    };
     const pick = (arr) => {
       let best=null, top=0;
-      arr.forEach(({kws,val})=>{ const sc=kws.filter(k=>txt.includes(k)).length; if(sc>top){top=sc;best=val;}});
+      arr.forEach(({kws,val})=>{
+        const sc = kws.reduce((n,k)=>{ const [term,w] = Array.isArray(k)?k:[k,1]; return n + (hit(term)?w:0); },0);
+        if(sc>top){top=sc;best=val;}
+      });
       return best;
     };
     const t = pick([
       {kws:["forecast","accuracy","predict","94%","number"],         val:"94% Forecast Accuracy"},
-      {kws:["gong","conversation intelligence","records","vs"],       val:"Gong vs. Revenue Intelligence"},
+      {kws:["explainab*","black box","black-box","trust","agents","agentic","gong","conversation intelligence"], val:"Explainable Revenue AI"},
       {kws:["pipeline review","8 minute","meeting","report"],        val:"Pipeline Review in 8 Minutes"},
-      {kws:["deal velocity","28%","cycle","speed"],                  val:"28% Deal Velocity Gain"},
-      {kws:["crm","agnostic","architecture","integrat","stack"],     val:"CRM-Agnostic Architecture"},
+      {kws:["deal velocity","28%","sales cycle","stall*","speed"],                  val:"28% Deal Velocity Gain"},
+      {kws:["crm","agnostic","architecture","integrat*","stack","hubspot","pipedrive"],     val:"CRM-Agnostic Architecture"},
     ]);
     const p = pick([
       {kws:["cro","chief revenue","revenue leader","board"],         val:"CRO / Chief Revenue"},
       {kws:["vp sales","vp of sales","sales leader","quota"],        val:"VP of Sales"},
       {kws:["revops","revenue operations","forecast process"],       val:"RevOps Director"},
-      {kws:["enablement","coaching","training","rep"],               val:"Sales Enablement"},
-      {kws:["cfo","finance","budget","plan"],                        val:"CFO / Finance"},
+      {kws:["enablement","coaching","training","reps"],               val:"Sales Enablement"},
+      {kws:["cfo","finance","budget","fp&a"],                        val:"CFO / Finance"},
     ]);
     const v = pick([
       {kws:["saas","software","arr","nrr","churn"],                  val:"SaaS / Technology"},
-      {kws:["bank","fintech","wealth","aum","financial"],            val:"Financial Services"},
-      {kws:["health","clinical","medtech","pharma"],                 val:"Healthcare & Life Sciences"},
-      {kws:["manufactur","industrial","oem","supply chain"],         val:"Manufacturing & Industrial"},
+      {kws:["bank*","fintech","wealth","aum","financial","credit union*"],            val:"Financial Services"},
+      {kws:["health*","clinical","medtech","pharma*","hospital*"],                 val:"Healthcare & Life Sciences"},
+      {kws:["manufactur*","industrial","oem","supply chain"],         val:"Manufacturing & Industrial"},
       {kws:["consulting","professional services","advisory"],        val:"Professional Services"},
     ]);
     const g = pick([
-      {kws:["authority","thought lead","expert","insight"],          val:"Authority"},
-      {kws:["aware","introduc","announc","reach"],                   val:"Awareness"},
-      {kws:["convert","demo","sign up","trial"],                     val:"Conversion"},
-      {kws:["engag","comment","question","community"],               val:"Engagement"},
-      {kws:["launch","release","new product"],                       val:"Launch"},
+      {kws:["authority","thought lead*","expert*","insight*"],          val:"Authority"},
+      {kws:["awareness","introduc*","reach"],                   val:"Awareness"},
+      {kws:["convert*","conversion","demo*","sign up","trial"],                     val:"Conversion"},
+      {kws:["engag*","comment*","question*","community"],               val:"Engagement"},
+      {kws:[["launch*",2],["release*",2],["new product",2],["announc*",1]],                       val:"Launch"},
     ]);
     if(t) setTopic(t);
     if(p) setPersona(p);
@@ -1999,7 +1997,7 @@ function ContentEngineSection() {
     setLoading(true);
     setTimeout(() => {
       const base = getContentEngine(topic, platform, goal);
-      setResult(personalizeCopy(base, vertical, persona));
+      setResult(personalizeCopy(base, vertical, persona, platform));
       setLoading(false);
       setTimeout(() => { if (outputRef.current) outputRef.current.scrollIntoView({ behavior:"smooth", block:"nearest" }); }, 100);
     }, 500);
@@ -2031,7 +2029,7 @@ function ContentEngineSection() {
           const m = PLATFORM_META[p];
           const active = platform === p;
           return (
-            <button key={p} onClick={() => { setPlatform(p); setResult(null); }} style={{
+            <button key={p} aria-pressed={platform===p} onClick={() => { setPlatform(p); setResult(null); }} style={{
               display:"flex",alignItems:"center",gap:7,
               background: active ? m.color : "#fff",
               color: active ? "#fff" : S.muted,
@@ -2059,7 +2057,7 @@ function ContentEngineSection() {
               value={sourceContent}
               onChange={e=>{setSourceContent(e.target.value);setSourceExtracted(false);}}
               rows={4}
-              placeholder={"Paste transcript, article, or talking points — e.g. 'Our CRO saw 94% forecast accuracy in Q2 with zero CRM changes…'"}
+              placeholder={"Paste transcript, article, or talking points — e.g. 'Our CRO saw 94% forecast accuracy last quarter with zero CRM changes…'"}
               style={{width:"100%",background:S.surface,border:`1px solid ${S.border}`,borderRadius:8,padding:"9px 11px",fontSize:11,color:S.text,fontFamily:"Inter,sans-serif",resize:"vertical",lineHeight:1.5,boxSizing:"border-box"}}
             />
             <button onClick={extractFromSource} disabled={!sourceContent.trim()} style={{
@@ -2156,6 +2154,11 @@ function ContentEngineSection() {
                   }}>{copied["hook"] ? "COPIED ✓" : "COPY"}</button>
                 </div>
                 <div style={{padding:"18px 24px",fontSize:15,fontWeight:700,color:S.text,lineHeight:1.5}}>{result.hook}</div>
+                {result.altHook && (
+                  <div style={{padding:"0 24px 16px",fontSize:12,color:S.muted,lineHeight:1.6}}>
+                    <strong style={{color:S.text}}>Alt opener for {persona}:</strong> {result.altHook}
+                  </div>
+                )}
               </div>
 
               {/* Body card */}
@@ -2218,6 +2221,7 @@ function Nav() {
     { id:"gtm-blueprint", label:"GTM Strategy" },
     { id:"channel-pulse", label:"Market Intel" },
     { id:"content-engine", label:"Content Engine" },
+    { id:"how-its-built", label:"How It's Built" },
   ];
   const scrollTo = id => {
     const el = document.getElementById(id);
@@ -2255,7 +2259,7 @@ function Nav() {
             }}>{l.label}</button>
           ))}
         </div>
-        <button className="nav-hamburger" onClick={()=>setMenuOpen(o=>!o)} aria-label="Open menu">
+        <button className="nav-hamburger" onClick={()=>setMenuOpen(o=>!o)} aria-label="Open menu" aria-expanded={menuOpen}>
           <span /><span /><span />
         </button>
       </nav>
@@ -2273,7 +2277,7 @@ function Hero() {
   const ticker = [
     "SIMULATED GTM SCENARIO · CROOKED FOOT AI IS A FICTIONAL DEMO PRODUCT",
     "94% FORECAST ACCURACY — 45 DAYS BEFORE CLOSE",
-    "GONG RECORDS · CROOKED FOOT PREDICTS",
+    "EVERY AI SCORE SHOWS ITS WORK",
     "CRM-AGNOSTIC DEAL INTELLIGENCE · 14-SIGNAL PIPELINE SCORING",
     "DEPLOY IN 30 DAYS — FULL SIGNAL CONFIDENCE",
     "AI-NATIVE GTM WORKFLOWS · BUILT BY ALEX MARING",
@@ -2282,10 +2286,9 @@ function Hero() {
   const tickerText = [...ticker, ...ticker].join("   ◆   ");
 
   const stats = [
-    { value:"$2.6M+",  label:"Net-New ARR Driven",       sub:"35% attribution rate" },
+    { value:"$37K+", label:"Raised for CU4Kids",        sub:"Charitable donations at 50+ events" },
     { value:"39%",   label:"Email Open Rate",           sub:"vs 35.9% industry avg" },
-    { value:"486%",  label:"LinkedIn Follower Growth",  sub:"700 → 4,100 over 6 yrs" },
-    { value:"6 yrs", label:"Sole Internal Marketer",    sub:"Full GTM stack ownership" },
+    { value:"486%",  label:"LinkedIn Follower Growth",  sub:"700 → 4,100 over 7+ years" },
   ];
 
   return (
@@ -2324,7 +2327,7 @@ function Hero() {
         </h1>
 
         <p className="fade-in-2" style={{fontSize:"clamp(14px,1.8vw,17px)",color:S.muted,maxWidth:680,margin:"0 auto 16px",lineHeight:1.75}}>
-          I'm Alex Maring — a B2B demand gen marketer who drove <strong style={{color:S.text}}>$2.6M+ in net-new ARR</strong> as the sole internal marketer at a fintech company. This GTM Campaign Engine demonstrates how I build AI systems that generate multi-channel campaign assets at scale: LinkedIn ads, cold email sequences, landing page briefs, and platform-native content — personalized by vertical, buyer persona, and campaign trigger.
+          I'm Alex Maring, a B2B demand gen marketer. This GTM Campaign Engine demonstrates how I design AI-assisted systems that generate multi-channel campaign assets at scale: LinkedIn ads, cold email sequences, landing page briefs, and platform-native content — personalized by vertical, buyer persona, and campaign trigger.
         </p>
 
         <p className="fade-in-2" style={{fontSize:"clamp(13px,1.5vw,15px)",color:S.muted,maxWidth:560,margin:"0 auto 32px",lineHeight:1.7}}>
@@ -2367,16 +2370,16 @@ function Hero() {
               <div style={{fontSize:10,fontWeight:700,letterSpacing:"0.12em",textTransform:"uppercase",color:S.cyan,marginBottom:10}}>ABOUT THIS ENGINE</div>
               <div style={{fontSize:15,fontWeight:700,color:S.text,marginBottom:10,lineHeight:1.4}}>A working template for AI-accelerated GTM — built to show how I think about using AI to speed up content generation at scale.</div>
               <div style={{fontSize:13,color:S.muted,lineHeight:1.75,marginBottom:16}}>
-                This engine is a live demonstration of AI-native GTM thinking. Select a target vertical, buyer persona, and campaign trigger to instantly generate a full campaign brief: LinkedIn ad copy, cold email sequences, landing page headlines, and CTAs — the kind of multi-channel asset package that typically takes a team hours to produce per segment.
+                This engine is a working demonstration of AI-native GTM thinking. Select a target vertical, buyer persona, and campaign trigger to instantly generate a full campaign brief: LinkedIn ad copy, cold email sequences, landing page headlines, and CTAs — the kind of multi-channel asset package that typically takes a team hours to produce per segment.
               </div>
               <div style={{fontSize:13,color:S.muted,lineHeight:1.75}}>
-                The Content Engine layer goes further — paste source content (a transcript, article, or talking points) and it auto-configures topic, persona, vertical, and goal, then generates platform-native posts for LinkedIn, X, Instagram, and Newsletter simultaneously.
+                The Content Engine layer goes further — paste source content (a transcript, article, or talking points) and it auto-configures topic, persona, vertical, and goal, then generates a platform-native draft for LinkedIn, X, TikTok, YouTube, or a newsletter — one platform at a time, each following that platform's format rules.
               </div>
             </div>
             {/* Right: Stats */}
             <div style={{flex:"1 1 300px",minWidth:260}}>
               <div style={{fontSize:10,fontWeight:700,letterSpacing:"0.12em",textTransform:"uppercase",color:S.cyan,marginBottom:10}}>REAL RESULTS — ALEX MARING</div>
-              <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12,marginBottom:16}}>
+              <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(140px,1fr))",gap:12}}>
                 {stats.map((s,i)=>(
                   <div key={i} style={{background:S.bg,border:`1px solid ${S.border}`,borderRadius:10,padding:"14px 16px"}}>
                     <div style={{fontSize:22,fontWeight:900,color:S.cyan,letterSpacing:"-0.02em",lineHeight:1}}>{s.value}</div>
@@ -2385,11 +2388,72 @@ function Hero() {
                   </div>
                 ))}
               </div>
-              <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
-                {["Salesforce","HubSpot","Claude AI","GA4 + GTM","LinkedIn Ads","Google Ads","Constant Contact","ZoomInfo","Cvent"].map(t=>(
-                  <span key={t} style={{fontSize:10,fontWeight:600,background:S.bg,border:`1px solid ${S.border}`,color:S.muted,padding:"3px 9px",borderRadius:100}}>{t}</span>
-                ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ── HOW IT'S BUILT SECTION ── */
+function HowItsBuiltSection() {
+  const steps = [
+    { n:"1", title:"Strategy first, by hand", body:"I defined the fictional brand, 5 target verticals, 4–5 buyer personas, campaign triggers, and the competitive positioning before any copy existed. AI drafts faster; it doesn't decide who you're selling to." },
+    { n:"2", title:"Claude drafts, I edit", body:"Claude drafted copy variants against structured briefs (vertical × persona × trigger, plus platform rules). I edited every hand-written variant for voice, claims, and format — 10 campaign briefs and 17 platform-native posts." },
+    { n:"3", title:"Copy stored as structured data", body:"Every variant lives as a keyed object (\"Vertical|Persona|Trigger\"). A rules-based composer fills the remaining combinations from vertical, pain, and proof fragments — so all 100 Studio combinations return a usable brief." },
+    { n:"4", title:"Live data where it's free", body:"Market Intel pulls live Hacker News stories filtered for B2B/AI relevance and the latest newsletter issues from six GTM and AI voices via RSS. Both refresh every 15 minutes, with curated fallbacks so the page never breaks when a feed is down." },
+    { n:"5", title:"Built and iterated with Claude Code", body:"A single-file React app on Netlify, maintained with Claude Code. A CLAUDE.md file acts as project memory: brand tokens, data conventions, and how to add briefs or sections." },
+  ];
+  const next = [
+    "Live LLM generation through a serverless function, with a brand-voice system prompt and guardrails on claims",
+    "CRM and intent data in, so briefs reflect real accounts instead of templates",
+    "A human-review step before anything ships, plus an eval set that checks tone, length, and unsupported claims",
+    "Performance feedback loop: tag every asset, then weight future drafts toward what converted",
+  ];
+  const schema = `{
+  vertical:  "Financial Services",
+  persona:   "CRO / Chief Revenue Officer",
+  trigger:   "Forecast Accuracy",
+  rules: [
+    "lead with the buyer's risk",
+    "one CTA per asset",
+    "no real customer names"
+  ],
+  outputs: {
+    linkedInHeadline, linkedInBody, cta,
+    emailSubject, emailOpener,
+    landingHeadline, landingSub, landingCta
+  }
+}`;
+  return (
+    <div id="how-its-built" style={{background:S.surface,padding:"72px 36px"}}>
+      <div style={{maxWidth:1200,margin:"0 auto"}}>
+        <SectionHeader number="05" accent="HOW IT'S BUILT" title="The Workflow Behind the Engine" sub="What's AI, what's me, and what a production version would add. Everything you generate above is template-driven — drafted with Claude, edited by hand, and served instantly with no API calls." />
+        <div style={{display:"flex",gap:24,flexWrap:"wrap",alignItems:"flex-start"}}>
+          <div style={{flex:"1 1 520px",minWidth:0,display:"flex",flexDirection:"column",gap:12}}>
+            {steps.map(st=>(
+              <div key={st.n} style={{background:S.elevated,border:`1px solid ${S.border}`,borderRadius:12,padding:"18px 20px",display:"flex",gap:14}}>
+                <div style={{width:30,height:30,flexShrink:0,background:S.cyanDim,border:`1px solid ${S.cyanBorder}`,borderRadius:8,display:"flex",alignItems:"center",justifyContent:"center",fontSize:12,fontWeight:800,color:S.cyanDeep}}>{st.n}</div>
+                <div>
+                  <div style={{fontSize:14,fontWeight:700,color:S.text,marginBottom:4}}>{st.title}</div>
+                  <div style={{fontSize:13,color:S.muted,lineHeight:1.65}}>{st.body}</div>
+                </div>
               </div>
+            ))}
+          </div>
+          <div style={{flex:"1 1 300px",minWidth:0,display:"flex",flexDirection:"column",gap:16}}>
+            <div style={{background:S.elevated,border:`1px solid ${S.border}`,borderRadius:12,overflow:"hidden"}}>
+              <div style={{padding:"12px 20px",borderBottom:`1px solid ${S.border}`,fontSize:10,fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",color:S.muted}}>Brief structure (simplified)</div>
+              <pre style={{margin:0,padding:"16px 20px",fontSize:12,lineHeight:1.6,color:S.text,overflowX:"auto",fontFamily:"ui-monospace,SFMono-Regular,Menlo,monospace"}}>{schema}</pre>
+            </div>
+            <div style={{background:S.elevated,border:`1px solid ${S.border}`,borderRadius:12,padding:"18px 20px"}}>
+              <div style={{fontSize:10,fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",color:S.cyanDeep,marginBottom:10}}>What a production version adds</div>
+              {next.map((x,i)=>(
+                <div key={i} style={{fontSize:13,color:S.muted,lineHeight:1.6,display:"flex",gap:8,marginBottom:6}}>
+                  <span style={{color:S.cyanDeep,fontWeight:700,flexShrink:0}}>→</span>{x}
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -2430,12 +2494,14 @@ function App() {
       <ChannelPulseSection />
       <div className="section-divider" />
       <ContentEngineSection />
+      <div className="section-divider" />
+      <HowItsBuiltSection />
 
       {/* FOOTER */}
       <div style={{borderTop:`1px solid ${S.border}`,padding:"22px 32px",display:"flex",alignItems:"center",justifyContent:"space-between",background:S.surface,flexWrap:"wrap",gap:12}}>
         <div style={{display:"flex",alignItems:"center",gap:12}}>
           <img src="./logo.png" alt="Crooked Foot AI" style={{width:28,height:28,borderRadius:6,objectFit:"cover"}} />
-          <span style={{fontSize:11,color:S.muted}}>Built by <a href="https://www.linkedin.com/in/alex-maring-56b08759/" target="_blank" rel="noopener" style={{color:S.cyan,textDecoration:"none",fontWeight:700}}>Alex Maring</a> · B2B Demand Gen &amp; AI Marketing Portfolio</span>
+          <span style={{fontSize:11,color:S.muted}}>Built by <a href="https://www.linkedin.com/in/alex-maring-56b08759/" target="_blank" rel="noopener" style={{color:S.cyan,textDecoration:"none",fontWeight:700}}>Alex Maring</a> · B2B Demand Gen &amp; AI Marketing Portfolio · December 2026</span>
         </div>
         <div style={{display:"flex",gap:16,alignItems:"center"}}>
           <a href="mailto:ajmaring77@gmail.com" style={{fontSize:11,color:S.cyan,textDecoration:"none",fontWeight:600}}>ajmaring77@gmail.com</a>
